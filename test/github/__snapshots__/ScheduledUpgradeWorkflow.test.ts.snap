@@ -239,7 +239,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 12.17.0
+          version: 12.25.1
           runtime: node@26.9.0
           cache: true
           install: false
