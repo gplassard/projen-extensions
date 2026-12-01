@@ -30,8 +30,8 @@
     "projen": "projen"
   },
   "devDependencies": {
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/node": "^26.6.6",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
     "commit-and-tag-version": "^12",
@@ -43,7 +43,7 @@
     "projen": "^0.101.37",
     "tsx": "^4.23.15",
     "typescript": "^6",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "constructs": "^10.8.1",
