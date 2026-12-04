@@ -34,20 +34,20 @@
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
-    "commit-and-tag-version": "^12",
+    "commit-and-tag-version": "^13",
     "constructs": "^10.8.1",
     "eslint": "^9.39.5",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "projen": "^0.101.37",
+    "projen": "^0.105.18",
     "tsx": "^4.23.15",
     "typescript": "^6",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "constructs": "^10.8.1",
-    "projen": "^0.103.27"
+    "projen": "^0.105.18"
   },
   "pnpm": {},
   "devEngines": {
