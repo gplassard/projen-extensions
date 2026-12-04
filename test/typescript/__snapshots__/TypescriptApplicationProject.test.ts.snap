@@ -2941,7 +2941,7 @@ use-node-version=26.9.0
             "execArgs": [
               "pnpm",
               "dlx",
-              "npm-check-updates@20",
+              "npm-check-updates@23",
               "--upgrade",
               "--target=latest",
               "--peer",
@@ -4982,7 +4982,7 @@ use-node-version=26.9.0
             "execArgs": [
               "pnpm",
               "dlx",
-              "npm-check-updates@20",
+              "npm-check-updates@23",
               "--upgrade",
               "--target=latest",
               "--peer",
@@ -6663,7 +6663,7 @@ use-node-version=26.9.0
             "execArgs": [
               "pnpm",
               "dlx",
-              "npm-check-updates@20",
+              "npm-check-updates@23",
               "--upgrade",
               "--target=latest",
               "--peer",
@@ -8343,7 +8343,7 @@ use-node-version=26.9.0
             "execArgs": [
               "pnpm",
               "dlx",
-              "npm-check-updates@20",
+              "npm-check-updates@23",
               "--upgrade",
               "--target=latest",
               "--peer",

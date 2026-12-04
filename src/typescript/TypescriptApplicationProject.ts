@@ -304,6 +304,13 @@ export default defineConfig({
       JsonPatch.add('/jobs/pr/steps/0/with/token', '${{ secrets.GITHUB_TOKEN }}'),
     );
 
+    // force bump ncu to 23 to fix bug with pnpm and cooldown
+    if (this.package.packageManager === NodePackageManager.PNPM) {
+      this.tryFindObjectFile('.projen/tasks.json')?.patch(
+        JsonPatch.replace('/tasks/upgrade/steps/0/execArgs/2', 'npm-check-updates@23'),
+      );
+    }
+
     this.tryFindObjectFile('package.json')?.addOverride('volta.node', nodeVersion(options));
     this.tryFindObjectFile('package.json')?.addOverride('volta.pnpm', pnpmVersion());
   }
