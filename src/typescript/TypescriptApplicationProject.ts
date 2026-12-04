@@ -304,11 +304,7 @@ export default defineConfig({
       JsonPatch.add('/jobs/pr/steps/0/with/token', '${{ secrets.GITHUB_TOKEN }}'),
     );
 
-    // projen pins npm-check-updates@20 in the upgrade task. ncu v20 auto-applies pnpm's
-    // minimumReleaseAge as a cooldown but does not fall back to an older mature version
-    // when latest is inside the window (npm-check-updates#1556), so it proposes nothing
-    // and projen is never upgraded. v22+ falls back to the greatest version outside the
-    // cooldown window, so just bump the pin. (execArgs[2] is the ncu spec for pnpm dlx.)
+    // force bump ncu to 23 to fix bug with pnpm and cooldown
     if (this.package.packageManager === NodePackageManager.PNPM) {
       this.tryFindObjectFile('.projen/tasks.json')?.patch(
         JsonPatch.replace('/tasks/upgrade/steps/0/execArgs/2', 'npm-check-updates@23'),
