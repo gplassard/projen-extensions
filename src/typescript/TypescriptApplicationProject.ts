@@ -6,7 +6,18 @@ import { TypeScriptProject, TypeScriptProjectOptions, TypeScriptRunner } from 'p
 import { AgentConfiguration, AgentConfigurationOptions } from '../agents';
 import { DevContainerConfiguration, defaultRepository, DevContainersProps, resolveDevContainerOptions } from '../devcontainer';
 import { CustomGitignore, CustomGitignoreProps } from '../git';
-import { DEFAULT_PULL_REQUEST_LINT_OPTIONS, nodeVersion, pnpmVersion, ddTraceVersion, WorkflowActionsX, githubAction, applyGithubActionsOverrides, DeployGithubPagesWorkflowOptions, DeployGithubPagesWorkflow } from '../github';
+import {
+  DEFAULT_PULL_REQUEST_LINT_OPTIONS,
+  nodeVersion,
+  pnpmVersion,
+  ddTraceVersion,
+  WorkflowActionsX,
+  githubAction,
+  applyGithubActionsOverrides,
+  DeployGithubPagesWorkflowOptions,
+  DeployGithubPagesWorkflow,
+  ncuVersion
+} from '../github';
 import { DatadogInfraAsCodeSecurityAction } from '../github/DatadogInfraAsCodeSecurityAction';
 import { DatadogSecretScanningAction, DatadogSecretScanningActionProps } from '../github/DatadogSecretScanningAction';
 import {
@@ -307,7 +318,7 @@ export default defineConfig({
     // force bump ncu to 23 to fix bug with pnpm and cooldown
     if (this.package.packageManager === NodePackageManager.PNPM) {
       this.tryFindObjectFile('.projen/tasks.json')?.patch(
-        JsonPatch.replace('/tasks/upgrade/steps/0/execArgs/2', 'npm-check-updates@23'),
+        JsonPatch.replace('/tasks/upgrade/steps/0/execArgs/2', `npm-check-updates@${ncuVersion()}`),
       );
     }
 
