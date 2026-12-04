@@ -1,5 +1,5 @@
 import { Component, YamlFile } from 'projen';
-import { GitHub, PullRequestLintOptions } from 'projen/lib/github';
+import { GitHub, PullRequestLintOptions, PullRequestLintTrigger } from 'projen/lib/github';
 import ddVersionsJson from './datadog.json';
 import githubActionsVersions from './github-actions.json';
 import ncuDefaultVersionJson from './ncu.json';
@@ -23,6 +23,7 @@ const DEFAULT_DD_TRACE_VERSION: string = ddVersionsJson['dd-trace-js'];
 const DEFAULT_NCU_VERSION: string = ncuDefaultVersionJson.version;
 
 export const DEFAULT_PULL_REQUEST_LINT_OPTIONS: PullRequestLintOptions = {
+  trigger: PullRequestLintTrigger.PULL_REQUEST,
   semanticTitleOptions: {
     types: ['feat', 'fix', 'chore', 'refactor', 'build', 'docs', 'ci', 'perf', 'style', 'test'],
     requireScope: true,
