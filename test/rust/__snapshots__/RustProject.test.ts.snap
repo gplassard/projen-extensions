@@ -287,7 +287,7 @@ jobs:
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
       - opened
@@ -1143,7 +1143,7 @@ jobs:
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
       - opened
