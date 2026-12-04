@@ -16,7 +16,7 @@ import {
   applyGithubActionsOverrides,
   DeployGithubPagesWorkflowOptions,
   DeployGithubPagesWorkflow,
-  ncuVersion
+  ncuVersion,
 } from '../github';
 import { DatadogInfraAsCodeSecurityAction } from '../github/DatadogInfraAsCodeSecurityAction';
 import { DatadogSecretScanningAction, DatadogSecretScanningActionProps } from '../github/DatadogSecretScanningAction';
