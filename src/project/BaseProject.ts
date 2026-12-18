@@ -24,6 +24,7 @@ export interface BaseProjectProps extends ProjectOptions {
   readonly customGitignore?: CustomGitignoreProps;
   readonly devContainers?: DevContainersProps;
   readonly pullRequestLintOptions?: PullRequestLintOptions;
+  readonly pullRequestLint?: boolean;
   readonly nodeJSDependenciesUpgrade?: boolean;
   readonly nodeJSDependenciesUpgradeOptions?: NodeJSDependenciesUpgradeActionProps;
   readonly projenSynth?: boolean;
@@ -72,6 +73,7 @@ export class BaseProject extends Project {
 
     const github = GitHub.of(this) ?? new GitHub(this, {
       mergify: false,
+      pullRequestLint: props.pullRequestLint ?? true,
       pullRequestLintOptions: props.pullRequestLintOptions ?? DEFAULT_PULL_REQUEST_LINT_OPTIONS,
     });
     applyGithubActionsOverrides(github);
