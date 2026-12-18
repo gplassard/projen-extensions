@@ -5,11 +5,12 @@ import { applyGithubActionsOverrides, ncuVersion } from './utils';
 import { WorkflowActionsX } from './WorkflowActionsX';
 
 export interface NodeJSDependenciesUpgradeActionProps {
-
+  /** Cron schedule. Use distinct days across repositories to spread the load. @default '0 0 3 * *' */
+  readonly cronSchedule?: string;
 }
 
 export class NodeJSDependenciesUpgradeAction extends Component {
-  constructor(scope: GitHub, _props: NodeJSDependenciesUpgradeActionProps) {
+  constructor(scope: GitHub, props: NodeJSDependenciesUpgradeActionProps = {}) {
     super(scope);
     applyGithubActionsOverrides(scope);
 
@@ -17,7 +18,7 @@ export class NodeJSDependenciesUpgradeAction extends Component {
     workflow.on({
       workflowDispatch: {},
       schedule: [
-        { cron: '0 0 3 * *' },
+        { cron: props.cronSchedule ?? '0 0 3 * *' },
       ],
     });
     workflow.addJob('upgrade', {
