@@ -126,9 +126,9 @@ export class PullRequestWorkflow extends Component {
           name: 'Create Pull Request',
           uses: githubAction('peter-evans/create-pull-request'),
           with: {
-            token: generateToken ? '${{ steps.generate_token.outputs.token }}' : '${{ secrets.GITHUB_TOKEN }}',
-            title: options.pullRequest.title,
-            branch: options.pullRequest.branch,
+            'token': generateToken ? '${{ steps.generate_token.outputs.token }}' : '${{ secrets.GITHUB_TOKEN }}',
+            'title': options.pullRequest.title,
+            'branch': options.pullRequest.branch,
             ...(options.pullRequest.body ? { body: options.pullRequest.body } : {}),
             'commit-message': commitMessage,
             ...(options.pullRequest.labels ? { labels: options.pullRequest.labels.join(',') } : {}),
