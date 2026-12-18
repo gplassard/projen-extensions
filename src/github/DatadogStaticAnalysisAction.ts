@@ -1,8 +1,6 @@
-import { Component, JsonPatch, YamlFile } from 'projen';
-import { GitHub, GithubWorkflow } from 'projen/lib/github';
-import { JobPermission } from 'projen/lib/github/workflows-model';
-import { githubAction } from './utils';
-import { WorkflowActionsX } from './WorkflowActionsX';
+import { Component, YamlFile } from 'projen';
+import { GitHub } from 'projen/lib/github';
+import { createDatadogScannerWorkflow } from './datadogWorkflow';
 
 export interface DatadogStaticAnalysisActionProps {
   ddSite?: string;
@@ -12,33 +10,19 @@ export class DatadogStaticAnalysisAction extends Component {
   constructor(scope: GitHub, props: DatadogStaticAnalysisActionProps) {
     super(scope);
 
-    const workflow = new GithubWorkflow(scope, 'Datadog-Static-Analysis');
-    workflow.on({
-      push: {},
-    });
-    workflow.addJob('static-analysis', {
-      runsOn: ['ubuntu-latest'],
-      permissions: {
-        contents: JobPermission.READ,
+    createDatadogScannerWorkflow(scope, {
+      workflowName: 'Datadog-Static-Analysis',
+      jobId: 'static-analysis',
+      stepName: 'Check code meets quality and security standards',
+      action: 'DataDog/datadog-static-analyzer-github-action',
+      with: {
+        dd_app_key: '${{ secrets.DD_APP_KEY }}',
+        dd_api_key: '${{ secrets.DD_API_KEY }}',
+        dd_site: props.ddSite ?? 'datadoghq.eu',
+        cpu_count: 2,
+        enable_performance_statistics: true,
       },
-      steps: [
-        WorkflowActionsX.checkout({}),
-        {
-          name: 'Check code meets quality and security standards',
-          uses: githubAction('DataDog/datadog-static-analyzer-github-action'),
-          with: {
-            dd_app_key: '${{ secrets.DD_APP_KEY }}',
-            dd_api_key: '${{ secrets.DD_API_KEY }}',
-            dd_site: props.ddSite ?? 'datadoghq.eu',
-            cpu_count: 2,
-            enable_performance_statistics: true,
-          },
-        },
-      ],
     });
-    workflow?.file?.patch(
-      JsonPatch.add('/permissions', {}),
-    );
 
     // from https://docs.datadoghq.com/security/code_security/static_analysis/setup/?tab=github
     new YamlFile(this, 'static-analysis.datadog.yaml', {

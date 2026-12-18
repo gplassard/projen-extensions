@@ -1,4 +1,7 @@
+export * from './DatadogInfraAsCodeSecurityAction';
+export * from './DatadogSecretScanningAction';
 export * from './DatadogSoftwareCompositionAnalysisAction';
+export * from './datadogWorkflow';
 export * from './DatadogStaticAnalysisAction';
 export * from './DeployGithubPagesWorkflow';
 export * from './NodeJSDependenciesUpgradeAction';
