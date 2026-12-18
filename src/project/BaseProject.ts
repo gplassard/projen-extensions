@@ -4,6 +4,9 @@ import { AgentConfiguration, AgentConfigurationOptions } from '../agents';
 import { DevContainerConfiguration, defaultRepository, DevContainersProps, resolveDevContainerOptions } from '../devcontainer';
 import { CustomGitignore, CustomGitignoreProps } from '../git';
 import {
+  DatadogInfraAsCodeSecurityAction,
+  DatadogSecretScanningAction,
+  DatadogSecretScanningActionProps,
   DatadogSoftwareCompositionAnalysisAction,
   DatadogSoftwareCompositionAnalysisActionProps,
   DatadogStaticAnalysisAction,
@@ -15,8 +18,6 @@ import {
   ProjenSynthActionProps,
   applyGithubActionsOverrides,
 } from '../github';
-import { DatadogInfraAsCodeSecurityAction } from '../github/DatadogInfraAsCodeSecurityAction';
-import { DatadogSecretScanningAction, DatadogSecretScanningActionProps } from '../github/DatadogSecretScanningAction';
 
 export interface BaseProjectProps extends ProjectOptions {
   readonly agentConfigurationEnabled?: boolean;
