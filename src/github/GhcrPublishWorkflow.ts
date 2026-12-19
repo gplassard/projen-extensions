@@ -7,10 +7,8 @@ import { WorkflowActionsX } from './WorkflowActionsX';
 export interface GhcrPublishWorkflowOptions {
   /** @default 'ghcr-publish' */
   readonly workflowName?: string;
-  /** Full image is `ghcr.io/${{ github.repository }}/<imageName>`. @default - the project name */
+  /** Image is pushed as `ghcr.io/${{ github.repository_owner }}/<imageName>`. @default - the project name */
   readonly imageName?: string;
-  /** Full image reference (without tag), overriding `imageName`. @default - `ghcr.io/${{ github.repository }}/<imageName>` */
-  readonly imageRef?: string;
   /** @default './Dockerfile' */
   readonly dockerfile?: string;
   /** @default '.' */
@@ -18,23 +16,23 @@ export interface GhcrPublishWorkflowOptions {
   /**
    * Step output holding the packaged version (e.g. `{ stepId: 'prepare', outputName: 'plakar_tag' }`).
    * When set, pushed tags are derived from it: `latest`, major, minor, the full tag and `<tag>-<short-sha>`.
-   * @default - only the `latest` tag is pushed
+   * @default - `latest` and `sha` tags
    */
   readonly versionOutput?: { stepId: string; outputName: string };
-  /** Multi-line, comma-separated. @default - derived from `versionOutput`, or `latest` */
-  readonly tags?: string;
   /** Multi-line `KEY=value` string. @default - none */
   readonly buildArgs?: string;
+  /** Append `GIT_SHA`/`GIT_DATE`/`GIT_BRANCH`/`BUILD_DATE` build args. @default false */
+  readonly gitBuildArgs?: boolean;
   /** E.g. 'linux/amd64,linux/arm64'; enables QEMU and Buildx. @default - single platform */
   readonly platforms?: string;
-  /** E.g. 'type=gha'. @default - none */
-  readonly cacheFrom?: string;
-  /** E.g. 'type=gha,mode=max'. @default - none */
-  readonly cacheTo?: string;
-  /** Steps run before the login/build. @default - none */
+  /** GitHub Actions build cache. @default true */
+  readonly cache?: boolean;
+  /** pnpm install then run this command before the build (e.g. a frontend build). @default - none */
+  readonly buildCommand?: string;
+  /** Steps run after the build command, before the docker login. @default - none */
   readonly prepareSteps?: JobStep[];
-  /** Steps run after the build/push of the publish job only. @default - none */
-  readonly postSteps?: JobStep[];
+  /** Delete old image versions, keeping this many. @default - no pruning */
+  readonly pruneVersions?: number;
   /** @default ['main'] */
   readonly pushBranches?: string[];
   /** @default true */
@@ -43,12 +41,6 @@ export interface GhcrPublishWorkflowOptions {
   readonly pullRequestBuild?: boolean;
   /** @default - contents: read, packages: write */
   readonly permissions?: Record<string, JobPermission>;
-  /** @default ['ubuntu-latest'] */
-  readonly runsOn?: string[];
-  /** @default - the workflow name */
-  readonly concurrencyGroup?: string;
-  /** @default true */
-  readonly cancelInProgress?: boolean;
 }
 
 /**
@@ -62,18 +54,18 @@ export class GhcrPublishWorkflow extends Component {
 
     const workflowName = options.workflowName ?? 'ghcr-publish';
     const imageName = options.imageName ?? this.project.name;
-    const image = options.imageRef ?? `ghcr.io/\${{ github.repository }}/${imageName}`;
+    const image = `ghcr.io/\${{ github.repository_owner }}/${imageName}`;
     const versionRef = options.versionOutput
       ? `\${{ steps.${options.versionOutput.stepId}.outputs.${options.versionOutput.outputName} }}`
       : undefined;
 
-    const tags = options.tags ?? (versionRef ? [
+    const tags = versionRef ? [
       `${image}:latest,`,
       `${image}:\${{ steps.major.outputs.MAJOR }},`,
       `${image}:\${{ steps.minor.outputs.MINOR }},`,
       `${image}:${versionRef},`,
       `${image}:${versionRef}-\${{ steps.sha.outputs.SHORT_SHA }}`,
-    ].join('\n') : `${image}:latest`);
+    ].join('\n') : `${image}:latest,\n${image}:\${{ github.sha }}`;
 
     const versionSteps: JobStep[] = versionRef ? [
       {
@@ -93,11 +85,64 @@ export class GhcrPublishWorkflow extends Component {
       },
     ] : [];
 
+    const buildArgs = [
+      options.buildArgs,
+      ...(options.gitBuildArgs ? [
+        'GIT_SHA=\${{ github.sha }}',
+        'GIT_DATE=\${{ github.event.head_commit.timestamp }}',
+        'GIT_BRANCH=\${{ github.ref_name }}',
+        'BUILD_DATE=\${{ steps.current_time.outputs.result }}',
+      ] : []),
+    ].filter(Boolean).join('\n');
+
+    const buildPushStep = (push: boolean): JobStep => ({
+      name: 'Build and push Docker image',
+      uses: githubAction('docker/build-push-action'),
+      with: {
+        context: options.context ?? '.',
+        file: options.dockerfile ?? './Dockerfile',
+        push,
+        tags,
+        ...(options.platforms ? { platforms: options.platforms } : {}),
+        ...(buildArgs ? { 'build-args': buildArgs } : {}),
+        ...(options.cache ?? true ? { 'cache-from': 'type=gha', 'cache-to': 'type=gha,mode=max' } : {}),
+      },
+    });
+
+    const commonSteps: JobStep[] = [
+      WorkflowActionsX.checkout({}),
+      ...(options.buildCommand ? [
+        ...WorkflowActionsX.setupPnpmSteps({}),
+        { name: 'Build', run: options.buildCommand },
+      ] : []),
+      ...(options.gitBuildArgs ? [
+        {
+          name: 'Get current time',
+          id: 'current_time',
+          uses: githubAction('actions/github-script'),
+          with: { script: 'return new Date().toISOString()' },
+        },
+      ] : []),
+      ...(options.prepareSteps ?? []),
+      ...versionSteps,
+    ];
+
+    const setupSteps: JobStep[] = options.platforms ? [
+      {
+        name: 'Set up QEMU',
+        uses: githubAction('docker/setup-qemu-action'),
+      },
+      {
+        name: 'Set up Docker Buildx',
+        uses: githubAction('docker/setup-buildx-action'),
+      },
+    ] : [];
+
     const workflow = new GithubWorkflow(scope, workflowName, {
       limitConcurrency: true,
       concurrencyOptions: {
-        group: options.concurrencyGroup ?? workflowName,
-        cancelInProgress: options.cancelInProgress ?? true,
+        group: workflowName,
+        cancelInProgress: true,
       },
     });
 
@@ -114,71 +159,53 @@ export class GhcrPublishWorkflow extends Component {
     }
     workflow.on(triggers);
 
-    const buildSteps: JobStep[] = [
-      ...(options.platforms ? [
-        {
-          name: 'Set up QEMU',
-          uses: githubAction('docker/setup-qemu-action'),
-        },
-        {
-          name: 'Set up Docker Buildx',
-          uses: githubAction('docker/setup-buildx-action'),
-        },
-      ] : []),
-      {
-        name: 'Build and push Docker image',
-        uses: githubAction('docker/build-push-action'),
-        with: {
-          context: options.context ?? '.',
-          file: options.dockerfile ?? './Dockerfile',
-          push: true,
-          tags,
-          ...(options.platforms ? { platforms: options.platforms } : {}),
-          ...(options.buildArgs ? { 'build-args': options.buildArgs } : {}),
-          ...(options.cacheFrom ? { 'cache-from': options.cacheFrom } : {}),
-          ...(options.cacheTo ? { 'cache-to': options.cacheTo } : {}),
-        },
-      },
-    ];
-
     workflow.addJob('build-and-push', {
       name: 'Build and push',
-      runsOn: options.runsOn ?? ['ubuntu-latest'],
+      runsOn: ['ubuntu-latest'],
       permissions: options.permissions ?? {
         contents: JobPermission.READ,
         packages: JobPermission.WRITE,
       },
       steps: [
-        WorkflowActionsX.checkout({}),
-        ...(options.prepareSteps ?? []),
-        ...versionSteps,
+        ...commonSteps,
         {
           name: 'Log in to Container Registry',
           uses: githubAction('docker/login-action'),
           with: {
             registry: 'ghcr.io',
-            username: '${{ github.actor }}',
-            password: '${{ secrets.GITHUB_TOKEN }}',
+            username: '\${{ github.actor }}',
+            password: '\${{ secrets.GITHUB_TOKEN }}',
           },
         },
-        ...buildSteps,
-        ...(options.postSteps ?? []),
+        ...setupSteps,
+        buildPushStep(true),
+        ...(options.pruneVersions ? [
+          {
+            name: 'Delete old image versions',
+            uses: githubAction('actions/delete-package-versions'),
+            with: {
+              'package-name': imageName,
+              'package-type': 'container',
+              'min-versions-to-keep': options.pruneVersions,
+              'delete-only-untagged-versions': 'false',
+            },
+          },
+        ] : []),
       ],
     });
 
     if (options.pullRequestBuild) {
       workflow.addJob('build', {
         name: 'Build',
-        runsOn: options.runsOn ?? ['ubuntu-latest'],
+        runsOn: ['ubuntu-latest'],
         permissions: {
           contents: JobPermission.READ,
         },
         if: 'github.event_name == \'pull_request\'',
         steps: [
-          WorkflowActionsX.checkout({}),
-          ...(options.prepareSteps ?? []),
-          ...versionSteps,
-          ...buildSteps.map(step => ({ ...step, with: { ...(step.with as Record<string, unknown> ?? {}), push: false } })),
+          ...commonSteps,
+          ...setupSteps,
+          buildPushStep(false),
         ],
       });
     }
