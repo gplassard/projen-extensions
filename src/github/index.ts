@@ -4,6 +4,7 @@ export * from './DatadogSoftwareCompositionAnalysisAction';
 export * from './datadogWorkflow';
 export * from './DatadogStaticAnalysisAction';
 export * from './DeployGithubPagesWorkflow';
+export * from './GhcrPublishWorkflow';
 export * from './NodeJSDependenciesUpgradeAction';
 export * from './PreviewWorkflow';
 export * from './PullRequestWorkflow';
