@@ -71,17 +71,17 @@ export class GhcrPublishWorkflow extends Component {
       {
         name: 'Get short SHA',
         id: 'sha',
-run: 'echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT',
+        run: 'echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT',
       },
       {
         name: 'Extract major version',
         id: 'major',
-run: `echo "MAJOR=$(echo ${versionRef} | sed -E 's/^(v?[0-9]+).*/\\1/')" >> "$GITHUB_OUTPUT"`,
+        run: `echo "MAJOR=$(echo ${versionRef} | sed -E 's/^(v?[0-9]+).*/\\1/')" >> "$GITHUB_OUTPUT"`,
       },
       {
         name: 'Extract minor version',
         id: 'minor',
-run: `echo "MINOR=$(echo ${versionRef} | sed -E 's/^(v?[0-9]+\\.[0-9]+).*/\\1/')" >> "$GITHUB_OUTPUT"`,
+        run: `echo "MINOR=$(echo ${versionRef} | sed -E 's/^(v?[0-9]+\\.[0-9]+).*/\\1/')" >> "$GITHUB_OUTPUT"`,
       },
     ] : [];
 
