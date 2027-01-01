@@ -132,7 +132,7 @@ export class DeployGithubPagesWorkflow extends Component {
     // Build the script as an array of lines and join with newlines
     // This avoids template literal interpretation issues
     const lines = [
-      'REPO_URL="https://x-access-token:\${GH_TOKEN}@github.com/\${GITHUB_REPOSITORY}.git"',
+      'REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"',
       'if git ls-remote --exit-code --heads "$REPO_URL" ' + previewsBranch + ' > /dev/null 2>&1; then',
       '  git clone --depth 1 --single-branch --branch ' + previewsBranch + ' "$REPO_URL" "${RUNNER_TEMP}/previews"',
       '  mkdir -p ' + artifactPath + '/' + previewsDir,

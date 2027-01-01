@@ -25,7 +25,7 @@ function fetchPackageVersions(feature: string): PackageVersion[] {
         { maxBuffer: 64 * 1024 * 1024 },
       ).toString();
       return JSON.parse(`[${output.replace(/\]\s*\[/g, '],[')}]`).flat() as PackageVersion[];
-    } catch (e) {
+    } catch  {
       console.error(`  Failed to fetch package versions from ${kind}/${owner}`);
     }
   }

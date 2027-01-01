@@ -106,7 +106,7 @@ async function main() {
         delete data.hash;
         console.log('  No hash found, removing hash');
       }
-    } catch (e) {
+    } catch  {
       console.error(`  Failed to fetch hash for ${action}@${version}`);
     }
   }
@@ -127,7 +127,7 @@ async function main() {
       } else {
         console.log(`  No NCU version older than ${COOLDOWN_DAYS} days found, keeping current version`);
       }
-    } catch (e) {
+    } catch  {
       console.error('  Failed to fetch NCU version');
     }
     writeFileSync(ncuPath, JSON.stringify(ncu, null, 2) + '\n');
@@ -150,7 +150,7 @@ async function main() {
       } else {
         console.log(`  No dd-trace version older than ${COOLDOWN_DAYS} days found, keeping current version`);
       }
-    } catch (e) {
+    } catch  {
       console.error('  Failed to fetch dd-trace version');
     }
     writeFileSync(datadogPath, JSON.stringify(datadog, null, 2) + '\n');

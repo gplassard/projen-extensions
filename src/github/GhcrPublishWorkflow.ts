@@ -88,10 +88,10 @@ export class GhcrPublishWorkflow extends Component {
     const buildArgs = [
       options.buildArgs,
       ...(options.gitBuildArgs ? [
-        'GIT_SHA=\${{ github.sha }}',
-        'GIT_DATE=\${{ github.event.head_commit.timestamp }}',
-        'GIT_BRANCH=\${{ github.ref_name }}',
-        'BUILD_DATE=\${{ steps.current_time.outputs.result }}',
+        'GIT_SHA=${{ github.sha }}',
+        'GIT_DATE=${{ github.event.head_commit.timestamp }}',
+        'GIT_BRANCH=${{ github.ref_name }}',
+        'BUILD_DATE=${{ steps.current_time.outputs.result }}',
       ] : []),
     ].filter(Boolean).join('\n');
 
@@ -173,8 +173,8 @@ export class GhcrPublishWorkflow extends Component {
           uses: githubAction('docker/login-action'),
           with: {
             registry: 'ghcr.io',
-            username: '\${{ github.actor }}',
-            password: '\${{ secrets.GITHUB_TOKEN }}',
+            username: '${{ github.actor }}',
+            password: '${{ secrets.GITHUB_TOKEN }}',
           },
         },
         ...setupSteps,
