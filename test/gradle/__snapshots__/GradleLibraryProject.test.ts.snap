@@ -297,11 +297,17 @@ jobs:
       contents: write
     if: always() && needs.build.outputs.self_mutation_happened && !(github.event.pull_request.head.repo.full_name != github.repository)
     steps:
+      - name: Check GitHub App credentials
+        id: check_github_app_credentials
+        env:
+          HAS_CLIENT_ID: \${{ secrets.PROJEN_APP_CLIENT_ID != '' }}
+        run: '[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the PROJEN_APP_CLIENT_ID secret."'
+        shell: bash
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
-          app-id: \${{ secrets.PROJEN_APP_ID }}
+          client-id: \${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
           permission-pull-requests: write
           permission-contents: write
@@ -552,11 +558,17 @@ jobs:
       contents: read
     if: \${{ needs.upgrade.outputs.patch_created }}
     steps:
+      - name: Check GitHub App credentials
+        id: check_github_app_credentials
+        env:
+          HAS_CLIENT_ID: \${{ secrets.PROJEN_APP_CLIENT_ID != '' }}
+        run: '[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the PROJEN_APP_CLIENT_ID secret."'
+        shell: bash
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
-          app-id: \${{ secrets.PROJEN_APP_ID }}
+          client-id: \${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
       - name: Checkout
         id: checkout
@@ -1034,11 +1046,17 @@ jobs:
       contents: write
     if: always() && needs.build.outputs.self_mutation_happened && !(github.event.pull_request.head.repo.full_name != github.repository)
     steps:
+      - name: Check GitHub App credentials
+        id: check_github_app_credentials
+        env:
+          HAS_CLIENT_ID: \${{ secrets.PROJEN_APP_CLIENT_ID != '' }}
+        run: '[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the PROJEN_APP_CLIENT_ID secret."'
+        shell: bash
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
-          app-id: \${{ secrets.PROJEN_APP_ID }}
+          client-id: \${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
           permission-pull-requests: write
           permission-contents: write
@@ -1376,11 +1394,17 @@ jobs:
       contents: read
     if: \${{ needs.upgrade.outputs.patch_created }}
     steps:
+      - name: Check GitHub App credentials
+        id: check_github_app_credentials
+        env:
+          HAS_CLIENT_ID: \${{ secrets.PROJEN_APP_CLIENT_ID != '' }}
+        run: '[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the PROJEN_APP_CLIENT_ID secret."'
+        shell: bash
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
-          app-id: \${{ secrets.PROJEN_APP_ID }}
+          client-id: \${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
       - name: Checkout
         id: checkout
