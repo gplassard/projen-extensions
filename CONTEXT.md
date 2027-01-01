@@ -18,7 +18,7 @@ This is a library of [projen](https://projen.io/) extensions. Projen is a projec
 - **Language**: TypeScript
 - **Framework**: projen (constructs)
 - **Package Manager**: pnpm
-- **Build Tool**: projen (wraps eslint, typescript, vitest, etc.)
+- **Build Tool**: projen (wraps oxlint, typescript, vitest, etc.)
 - **Publish Target**: GitHub Packages (npm registry at `https://npm.pkg.github.com/`)
 
 ## Project Structure
@@ -34,7 +34,7 @@ This is a library of [projen](https://projen.io/) extensions. Projen is a projec
 - `projen` - Core project generation framework
 - `constructs` - CDK constructs library
 - `typescript` - Language support
-- `eslint` - Linting
+- `oxlint` - Linting
 - `vitest` - Testing framework
 
 ## Development Workflow

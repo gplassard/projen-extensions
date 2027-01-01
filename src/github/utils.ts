@@ -56,7 +56,7 @@ export function applyGithubActionsOverrides(github: GitHub) {
 }
 
 class RetentionDaysComponent extends Component {
-  constructor(private readonly github: GitHub) {
+  constructor(github: GitHub) {
     super(github.project);
   }
 

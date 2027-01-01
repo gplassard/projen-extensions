@@ -16,7 +16,7 @@ async function main() {
         go.version = latestGo.split('.').slice(0, 2).join('.');
         console.log(`  New Go version: ${go.version}`);
       }
-    } catch (e) {
+    } catch  {
       console.error('  Failed to fetch Go version');
     }
     writeFileSync(goPath, JSON.stringify(go, null, 2) + '\n');
@@ -35,7 +35,7 @@ async function main() {
         golangciLint.version = latestGolangciLint;
         console.log(`  New golangci-lint version: ${golangciLint.version}`);
       }
-    } catch (e) {
+    } catch  {
       console.error('  Failed to fetch golangci-lint version');
     }
     writeFileSync(golangciLintPath, JSON.stringify(golangciLint, null, 2) + '\n');

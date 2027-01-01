@@ -47,7 +47,6 @@ junit.xml
 !/src/
 /lib
 /dist/
-!/.eslintrc.json
 !/projenrc/tsconfig.json
 .scratch
 !/AGENTS.md
@@ -67,6 +66,7 @@ junit.xml
 !/static-analysis.datadog.yaml
 !/.github/workflows/datadog-secret-scanning.yml
 !/.github/workflows/datadog-infra-as-code-security.yml
+!/.oxlintrc.json
 install_test_visibility.sh
 !/.github/workflows/upgrade-external-versions.yml
 !/.projenrc.ts

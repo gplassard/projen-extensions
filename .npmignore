@@ -23,8 +23,8 @@ dist
 /.idea/
 /.projenrc.js
 tsconfig.tsbuildinfo
-/.eslintrc.json
 /projenrc/tsconfig.json
+/.oxlintrc.json
 /.gitattributes
 /.projenrc.ts
 /projenrc
