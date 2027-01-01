@@ -43,7 +43,7 @@ exports[`GradleLibraryProject > synthesizes 1`] = `
         "installGradle": true,
       },
       "ghcr.io/devcontainers/features/node:1": {
-        "pnpmVersion": "11.29.2",
+        "pnpmVersion": "12.31.0",
         "version": "26.9.0",
       },
       "ghcr.io/devcontainers/features/sshd:1": {
@@ -249,7 +249,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 11.29.2
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false
@@ -500,7 +500,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 11.29.2
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false
@@ -797,7 +797,7 @@ exports[`GradleLibraryProject > synthesizes with subprojects 1`] = `
         "installGradle": true,
       },
       "ghcr.io/devcontainers/features/node:1": {
-        "pnpmVersion": "11.29.2",
+        "pnpmVersion": "12.31.0",
         "version": "26.9.0",
       },
       "ghcr.io/devcontainers/features/sshd:1": {
@@ -986,7 +986,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 11.29.2
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false
@@ -1324,7 +1324,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 11.29.2
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false

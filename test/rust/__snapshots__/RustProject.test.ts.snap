@@ -40,7 +40,7 @@ exports[`RustProject with default settings > synthesizes 1`] = `
     },
     "features": {
       "ghcr.io/devcontainers/features/node:1": {
-        "pnpmVersion": "11.29.2",
+        "pnpmVersion": "12.31.0",
         "version": "26.9.0",
       },
       "ghcr.io/devcontainers/features/rust:1": {},
@@ -196,7 +196,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 11.29.2
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false
@@ -578,7 +578,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 11.29.2
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false
@@ -896,7 +896,7 @@ exports[`RustProject with msvc enabled > synthesizes 1`] = `
     },
     "features": {
       "ghcr.io/devcontainers/features/node:1": {
-        "pnpmVersion": "11.29.2",
+        "pnpmVersion": "12.31.0",
         "version": "26.9.0",
       },
       "ghcr.io/devcontainers/features/rust:1": {},
@@ -1052,7 +1052,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 11.29.2
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false
@@ -1437,7 +1437,7 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 11.29.2
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false

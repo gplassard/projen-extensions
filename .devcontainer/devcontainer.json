@@ -5,7 +5,7 @@
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
       "version": "26.9.0",
-      "pnpmVersion": "11.29.2"
+      "pnpmVersion": "12.31.0"
     },
     "ghcr.io/devcontainers/features/sshd:1": {
       "version": "latest"
