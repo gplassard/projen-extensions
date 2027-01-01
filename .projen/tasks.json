@@ -202,7 +202,7 @@
       "description": "Runs oxlint against the codebase",
       "steps": [
         {
-          "exec": "oxlint --fix",
+          "exec": "oxlint --fix --fix-suggestions",
           "receiveArgs": true
         }
       ]

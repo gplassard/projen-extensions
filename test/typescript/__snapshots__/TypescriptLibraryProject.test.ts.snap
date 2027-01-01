@@ -1104,7 +1104,7 @@ use-node-version=26.9.0
         "name": "oxlint",
         "steps": [
           {
-            "exec": "oxlint --fix",
+            "exec": "oxlint --fix --fix-suggestions",
             "receiveArgs": true,
           },
         ],

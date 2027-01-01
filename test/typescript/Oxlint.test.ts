@@ -28,6 +28,9 @@ describe('Oxlint', () => {
     expect(output['.npmignore']).toContain('/.oxlintrc.json');
     expect(output['.github/workflows/build.yml']).toContain('npx projen oxlint');
     expect(output['.github/workflows/build.yml']).not.toContain('npx projen eslint');
+
+    const tasks = output['.projen/tasks.json'];
+    expect(tasks.tasks.oxlint.steps[0].exec).toBe('oxlint --fix --fix-suggestions');
   });
 
   it('supports custom oxlintOptions and mutator methods', () => {
@@ -71,6 +74,19 @@ describe('Oxlint', () => {
 
     const tasks = output['.projen/tasks.json'];
     expect(tasks.tasks.oxlint.steps[0].exec).toBe('oxlint --deny-warnings');
+  });
+
+  it('supports disabling fixSuggestions independently', () => {
+    const project = new TypescriptApplicationProject({
+      name: 'test-project',
+      oxlintOptions: {
+        fixSuggestions: false,
+      },
+    });
+    const output = Testing.synth(project);
+
+    const tasks = output['.projen/tasks.json'];
+    expect(tasks.tasks.oxlint.steps[0].exec).toBe('oxlint --fix');
   });
 
   it('can be disabled via oxlint: false', () => {

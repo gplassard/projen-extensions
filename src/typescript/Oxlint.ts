@@ -51,6 +51,11 @@ export interface OxlintOptions {
    */
   readonly fix?: boolean;
   /**
+   * Whether to pass `--fix-suggestions` to oxlint.
+   * @default true (follows `fix` when omitted)
+   */
+  readonly fixSuggestions?: boolean;
+  /**
    * Additional CLI arguments passed to oxlint.
    */
   readonly extraArgs?: string[];
@@ -120,8 +125,13 @@ export class Oxlint extends Component {
     });
 
     const args = ['oxlint'];
-    if (options.fix ?? true) {
+    const fix = options.fix ?? true;
+    const fixSuggestions = options.fixSuggestions ?? fix;
+    if (fix) {
       args.push('--fix');
+    }
+    if (fixSuggestions) {
+      args.push('--fix-suggestions');
     }
     if (options.extraArgs) {
       args.push(...options.extraArgs);
