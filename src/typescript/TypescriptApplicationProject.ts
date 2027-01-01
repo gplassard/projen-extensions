@@ -3,6 +3,7 @@ import { GithubCredentials } from 'projen/lib/github';
 import { AppPermission } from 'projen/lib/github/workflows-model';
 import { NodePackageManager, TypeScriptCompilerOptions, UpgradeDependenciesSchedule } from 'projen/lib/javascript';
 import { TypeScriptProject, TypeScriptProjectOptions, TypeScriptRunner } from 'projen/lib/typescript';
+import { Oxlint, OxlintOptions } from './Oxlint';
 import { AgentConfiguration, AgentConfigurationOptions } from '../agents';
 import { DevContainerConfiguration, defaultRepository, DevContainersProps, resolveDevContainerOptions } from '../devcontainer';
 import { CustomGitignore, CustomGitignoreProps } from '../git';
@@ -49,6 +50,8 @@ type CustomProps = {
   deployGithubPagesWorkflowEnabled?: boolean;
   deployGithubPagesWorkflowOptions?: DeployGithubPagesWorkflowOptions;
   devContainers?: DevContainersProps;
+  oxlint?: boolean;
+  oxlintOptions?: OxlintOptions;
   datadog?: {
     softwareCompositionAnalysis?: boolean;
     softwareCompositionAnalysisOptions?: DatadogSoftwareCompositionAnalysisActionProps;
@@ -70,12 +73,15 @@ export class TypescriptApplicationProject extends TypeScriptProject {
   static readonly DEFAULT_VITEST_CONFIG_INCLUDE: string[] = ['**/?(*.)+(spec|test).ts?(x)'];
   static readonly DEFAULT_TS_COMPILER_CONFIG: TypeScriptCompilerOptions = { skipLibCheck: true, noUnusedLocals: false };
 
+  readonly oxlint?: Oxlint;
+
   constructor(options: TypescriptApplicationProjectOptions) {
     const typescriptProjectOptions: TypeScriptProjectOptions = {
       defaultReleaseBranch: 'main',
       release: false,
       projenrcTs: true,
       sampleCode: false,
+      eslint: false,
       runner: TypeScriptRunner.tsx({
         typeCheck: true,
       }),
@@ -101,7 +107,7 @@ export class TypescriptApplicationProject extends TypeScriptProject {
           pullRequest: {},
           workflowDispatch: {},
         },
-        ...(options.buildWorkflowOptions ?? {}),
+        ...options.buildWorkflowOptions,
       },
       ...options,
       githubOptions: {
@@ -114,26 +120,26 @@ export class TypescriptApplicationProject extends TypeScriptProject {
             workflows: AppPermission.WRITE,
           },
         }),
-        ...(options.githubOptions ?? {}),
+        ...options.githubOptions,
       },
       jestOptions: undefined,
       depsUpgradeOptions: {
         target: 'latest',
-        ...(options.depsUpgradeOptions ?? {}),
+        ...options.depsUpgradeOptions,
         workflowOptions: {
           labels: TypescriptApplicationProject.DEFAULT_UPGRADE_WORKFLOW_LABELS,
           schedule: UpgradeDependenciesSchedule.expressions([
             `0 0 ${((options.releaseRank ?? 2) - 1) * 2 + 1} * *`,
           ]),
-          ...(options.depsUpgradeOptions?.workflowOptions ?? {}),
+          ...options.depsUpgradeOptions?.workflowOptions,
         },
       },
       devDeps: ['@gplassard/projen-extensions', ...(options.devDeps ?? [])],
       tsconfig: {
-        ...(options.tsconfig ?? {}),
+        ...options.tsconfig,
         compilerOptions: {
           ...TypescriptApplicationProject.DEFAULT_TS_COMPILER_CONFIG,
-          ...(options.tsconfig?.compilerOptions ?? {}),
+          ...options.tsconfig?.compilerOptions,
         },
       },
     };
@@ -183,13 +189,9 @@ export class TypescriptApplicationProject extends TypeScriptProject {
       new DatadogInfraAsCodeSecurityAction(this.github!, options.datadog?.infrastructureAsCodeSecurityOptions ?? {});
     }
 
-    this.addDevDeps('eslint');
-    this.addDevDeps('@stylistic/eslint-plugin');
-    this.addDevDeps('eslint-plugin-unused-imports');
-    this.eslint?.addRules({ 'unused-imports/no-unused-imports': 'error' });
-    this.eslint?.addPlugins('eslint-plugin-unused-imports');
-    this.eslint?.allowDevDeps('**/*.test.ts');
-    this.eslint?.allowDevDeps('**/*.test.tsx');
+    if (options.oxlint ?? true) {
+      this.oxlint = new Oxlint(this, options.oxlintOptions);
+    }
     // Add Vitest configuration and remove Jest
     this.addDevDeps('vitest');
     this.deps.removeDependency('@types/jest');
@@ -235,9 +237,7 @@ export class TypescriptApplicationProject extends TypeScriptProject {
 
     // Create a simple vitest.config.ts file
     new SampleFile(this, 'vitest.config.ts', {
-      contents: `
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { defineConfig } from 'vitest/config';
+      contents: `import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -274,7 +274,7 @@ export default defineConfig({
         : []),
       JsonPatch.replace(`/jobs/build/steps/${5 + stepOffset}`, { name: 'build', run: 'pnpm exec projen build:ci' }),
       JsonPatch.add(`/jobs/build/steps/${6 + stepOffset}`, { name: 'build-tests', run: 'pnpm run test:compile' }),
-      JsonPatch.add(`/jobs/build/steps/${7 + stepOffset}`, { name: 'lint', run: 'npx projen eslint' }),
+      ...(this.oxlint ? [JsonPatch.add(`/jobs/build/steps/${7 + stepOffset}`, { name: 'lint', run: 'npx projen oxlint' })] : []),
     ];
 
     this.tryFindObjectFile('.github/workflows/build.yml')?.patch(

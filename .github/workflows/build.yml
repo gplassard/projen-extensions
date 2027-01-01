@@ -50,7 +50,7 @@ jobs:
       - name: build-tests
         run: pnpm run test:compile
       - name: lint
-        run: npx projen eslint
+        run: npx projen oxlint
       - name: Find mutations
         id: self_mutation
         run: |-

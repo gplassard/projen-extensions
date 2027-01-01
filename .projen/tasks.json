@@ -179,32 +179,6 @@
         }
       ]
     },
-    "eslint": {
-      "name": "eslint",
-      "description": "Runs eslint against the codebase",
-      "env": {
-        "ESLINT_USE_FLAT_CONFIG": "false",
-        "NODE_NO_WARNINGS": "1"
-      },
-      "steps": [
-        {
-          "execArgs": [
-            "eslint",
-            "--ext",
-            ".ts,.tsx",
-            "--fix",
-            "--no-error-on-unmatched-pattern",
-            "$@",
-            "src",
-            "test",
-            "build-tools",
-            "projenrc",
-            ".projenrc.ts"
-          ],
-          "receiveArgs": true
-        }
-      ]
-    },
     "install": {
       "name": "install",
       "description": "Install project dependencies and update lockfile (non-frozen)",
@@ -220,6 +194,16 @@
       "steps": [
         {
           "exec": "pnpm i --frozen-lockfile"
+        }
+      ]
+    },
+    "oxlint": {
+      "name": "oxlint",
+      "description": "Runs oxlint against the codebase",
+      "steps": [
+        {
+          "exec": "oxlint --fix",
+          "receiveArgs": true
         }
       ]
     },
@@ -413,7 +397,7 @@
             "--peer",
             "--no-deprecated",
             "--dep=dev,prod,peer,optional",
-            "--filter=@stylistic/eslint-plugin,@types/node,eslint,eslint-import-resolver-typescript,eslint-plugin-import,eslint-plugin-unused-imports,projen,tsx,vitest,constructs"
+            "--filter=@types/node,oxlint,projen,tsx,vitest,constructs"
           ]
         },
         {
@@ -423,16 +407,10 @@
           "execArgs": [
             "pnpm",
             "update",
-            "@stylistic/eslint-plugin",
             "@types/node",
-            "@typescript-eslint/eslint-plugin",
-            "@typescript-eslint/parser",
             "commit-and-tag-version",
             "constructs",
-            "eslint",
-            "eslint-import-resolver-typescript",
-            "eslint-plugin-import",
-            "eslint-plugin-unused-imports",
+            "oxlint",
             "projen",
             "tsx",
             "typescript",

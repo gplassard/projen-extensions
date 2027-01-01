@@ -2,7 +2,6 @@
   "files": [
     ".devcontainer/devcontainer-lock.json",
     ".devcontainer/devcontainer.json",
-    ".eslintrc.json",
     ".gitattributes",
     ".github/pull_request_template.md",
     ".github/workflows/build.yml",
@@ -19,6 +18,7 @@
     ".ncurc.js",
     ".npmignore",
     ".npmrc",
+    ".oxlintrc.json",
     ".projen/deps.json",
     ".projen/files.json",
     ".projen/tasks.json",

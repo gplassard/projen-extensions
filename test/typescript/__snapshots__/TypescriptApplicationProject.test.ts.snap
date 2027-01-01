@@ -45,246 +45,12 @@ exports[`TypescriptApplicationProject with default settings > can still use yarn
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "name": "test-project",
   },
-  ".eslintrc.json": {
-    "env": {
-      "jest": true,
-      "node": true,
-    },
-    "extends": [
-      "plugin:import/typescript",
-    ],
-    "ignorePatterns": [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
-      "!.projenrc.ts",
-      "!projenrc/**/*.ts",
-    ],
-    "overrides": [
-      {
-        "files": [
-          ".projenrc.ts",
-        ],
-        "rules": {
-          "@typescript-eslint/no-require-imports": "off",
-          "import/no-extraneous-dependencies": "off",
-        },
-      },
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "ecmaVersion": 2018,
-      "projectService": {
-        "allowDefaultProject": [
-          ".projenrc.ts",
-        ],
-        "defaultProject": "./tsconfig.json",
-      },
-      "sourceType": "module",
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "import",
-      "@stylistic",
-      "eslint-plugin-unused-imports",
-    ],
-    "root": true,
-    "rules": {
-      "@stylistic/array-bracket-newline": [
-        "error",
-        "consistent",
-      ],
-      "@stylistic/array-bracket-spacing": [
-        "error",
-        "never",
-      ],
-      "@stylistic/brace-style": [
-        "error",
-        "1tbs",
-        {
-          "allowSingleLine": true,
-        },
-      ],
-      "@stylistic/comma-dangle": [
-        "error",
-        "always-multiline",
-      ],
-      "@stylistic/comma-spacing": [
-        "error",
-        {
-          "after": true,
-          "before": false,
-        },
-      ],
-      "@stylistic/indent": [
-        "error",
-        2,
-      ],
-      "@stylistic/key-spacing": [
-        "error",
-      ],
-      "@stylistic/keyword-spacing": [
-        "error",
-      ],
-      "@stylistic/max-len": [
-        "error",
-        {
-          "code": 150,
-          "ignoreComments": true,
-          "ignoreRegExpLiterals": true,
-          "ignoreStrings": true,
-          "ignoreTemplateLiterals": true,
-          "ignoreUrls": true,
-        },
-      ],
-      "@stylistic/member-delimiter-style": [
-        "error",
-      ],
-      "@stylistic/no-multi-spaces": [
-        "error",
-        {
-          "ignoreEOLComments": false,
-        },
-      ],
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-      ],
-      "@stylistic/no-trailing-spaces": [
-        "error",
-      ],
-      "@stylistic/object-curly-newline": [
-        "error",
-        {
-          "consistent": true,
-          "multiline": true,
-        },
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always",
-      ],
-      "@stylistic/object-property-newline": [
-        "error",
-        {
-          "allowAllPropertiesOnSameLine": true,
-        },
-      ],
-      "@stylistic/quote-props": [
-        "error",
-        "consistent-as-needed",
-      ],
-      "@stylistic/quotes": [
-        "error",
-        "single",
-        {
-          "avoidEscape": true,
-        },
-      ],
-      "@stylistic/semi": [
-        "error",
-        "always",
-      ],
-      "@stylistic/space-before-blocks": [
-        "error",
-      ],
-      "@typescript-eslint/member-ordering": [
-        "error",
-        {
-          "default": [
-            "public-static-field",
-            "public-static-method",
-            "protected-static-field",
-            "protected-static-method",
-            "private-static-field",
-            "private-static-method",
-            "field",
-            "constructor",
-            "method",
-          ],
-        },
-      ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-require-imports": "error",
-      "@typescript-eslint/no-shadow": "error",
-      "@typescript-eslint/return-await": "error",
-      "curly": [
-        "error",
-        "multi-line",
-        "consistent",
-      ],
-      "dot-notation": [
-        "error",
-      ],
-      "import/no-duplicates": [
-        "error",
-      ],
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          "devDependencies": [
-            "**/test/**",
-            "**/build-tools/**",
-            "**/*.test.ts",
-            "**/*.test.tsx",
-            ".projenrc.ts",
-            "projenrc/**/*.ts",
-          ],
-          "optionalDependencies": false,
-          "peerDependencies": true,
-        },
-      ],
-      "import/no-unresolved": [
-        "error",
-      ],
-      "import/order": [
-        "warn",
-        {
-          "alphabetize": {
-            "caseInsensitive": true,
-            "order": "asc",
-          },
-          "groups": [
-            "builtin",
-            "external",
-          ],
-        },
-      ],
-      "no-bitwise": [
-        "error",
-      ],
-      "no-return-await": [
-        "off",
-      ],
-      "no-shadow": [
-        "off",
-      ],
-      "unused-imports/no-unused-imports": "error",
-    },
-    "settings": {
-      "import/parsers": {
-        "@typescript-eslint/parser": [
-          ".ts",
-          ".tsx",
-        ],
-      },
-      "import/resolver": {
-        "node": {},
-        "typescript": {
-          "alwaysTryTypes": true,
-          "project": "./tsconfig.json",
-        },
-      },
-    },
-  },
   ".gitattributes": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "npx projen".
 
 * text=auto eol=lf
 *.snap linguist-generated
 /.devcontainer/devcontainer-lock.json linguist-generated
 /.devcontainer/devcontainer.json linguist-generated linguist-language=JSON-with-Comments
-/.eslintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.gitattributes linguist-generated
 /.github/pull_request_template.md linguist-generated
 /.github/workflows/build.yml linguist-generated
@@ -299,6 +65,7 @@ exports[`TypescriptApplicationProject with default settings > can still use yarn
 /.ncurc.js linguist-generated
 /.npmignore linguist-generated
 /.npmrc linguist-generated
+/.oxlintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.projen/** linguist-generated
 /.projen/deps.json linguist-generated
 /.projen/files.json linguist-generated
@@ -365,7 +132,7 @@ jobs:
       - name: build-tests
         run: pnpm run test:compile
       - name: lint
-        run: npx projen eslint
+        run: npx projen oxlint
       - name: Upload patch
         if: steps.self_mutation.outputs.self_mutation_happened
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -793,7 +560,6 @@ junit.xml
 !/src/
 /lib
 /dist/
-!/.eslintrc.json
 !/projenrc/tsconfig.json
 !/.npmrc
 !/.ncurc.js
@@ -808,6 +574,7 @@ junit.xml
 !/static-analysis.datadog.yaml
 !/.github/workflows/datadog-secret-scanning.yml
 !/.github/workflows/datadog-infra-as-code-security.yml
+!/.oxlintrc.json
 install_test_visibility.sh
 !/.projenrc.ts
 ",
@@ -831,8 +598,8 @@ dist
 /.idea/
 /.projenrc.js
 tsconfig.tsbuildinfo
-/.eslintrc.json
 /projenrc/tsconfig.json
+/.oxlintrc.json
 /.gitattributes
 /.projenrc.ts
 /projenrc
@@ -842,6 +609,40 @@ tsconfig.tsbuildinfo
 @gplassard:registry=https://npm.pkg.github.com
 use-node-version=26.9.0
 ",
+  ".oxlintrc.json": {
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "categories": {
+      "correctness": "error",
+    },
+    "env": {
+      "node": true,
+    },
+    "ignorePatterns": [
+      "node_modules/**",
+      "lib/**",
+      "dist/**",
+      "coverage/**",
+      "*.js",
+      "*.d.ts",
+      "*.generated.ts",
+    ],
+    "plugins": [
+      "typescript",
+      "import",
+      "unicorn",
+      "oxc",
+    ],
+    "rules": {
+      "import/no-duplicates": "error",
+      "no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_",
+        },
+      ],
+      "typescript/no-require-imports": "error",
+    },
+  },
   ".projen/deps.json": {
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "npx projen".",
     "dependencies": [
@@ -850,22 +651,8 @@ use-node-version=26.9.0
         "type": "build",
       },
       {
-        "name": "@stylistic/eslint-plugin",
-        "type": "build",
-      },
-      {
         "name": "@types/node",
         "type": "build",
-      },
-      {
-        "name": "@typescript-eslint/eslint-plugin",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "@typescript-eslint/parser",
-        "type": "build",
-        "version": "^8",
       },
       {
         "name": "constructs",
@@ -873,19 +660,7 @@ use-node-version=26.9.0
         "version": "^10.0.0",
       },
       {
-        "name": "eslint",
-        "type": "build",
-      },
-      {
-        "name": "eslint-import-resolver-typescript",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-import",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-unused-imports",
+        "name": "oxlint",
         "type": "build",
       },
       {
@@ -912,7 +687,6 @@ use-node-version=26.9.0
     "files": [
       ".devcontainer/devcontainer-lock.json",
       ".devcontainer/devcontainer.json",
-      ".eslintrc.json",
       ".gitattributes",
       ".github/pull_request_template.md",
       ".github/workflows/build.yml",
@@ -927,6 +701,7 @@ use-node-version=26.9.0
       ".ncurc.js",
       ".npmignore",
       ".npmrc",
+      ".oxlintrc.json",
       ".projen/deps.json",
       ".projen/files.json",
       ".projen/tasks.json",
@@ -1079,32 +854,6 @@ use-node-version=26.9.0
           },
         ],
       },
-      "eslint": {
-        "description": "Runs eslint against the codebase",
-        "env": {
-          "ESLINT_USE_FLAT_CONFIG": "false",
-          "NODE_NO_WARNINGS": "1",
-        },
-        "name": "eslint",
-        "steps": [
-          {
-            "execArgs": [
-              "eslint",
-              "--ext",
-              ".ts,.tsx",
-              "--fix",
-              "--no-error-on-unmatched-pattern",
-              "$@",
-              "src",
-              "test",
-              "build-tools",
-              "projenrc",
-              ".projenrc.ts",
-            ],
-            "receiveArgs": true,
-          },
-        ],
-      },
       "install": {
         "description": "Install project dependencies and update lockfile (non-frozen)",
         "name": "install",
@@ -1120,6 +869,16 @@ use-node-version=26.9.0
         "steps": [
           {
             "exec": "yarn install --check-files --frozen-lockfile",
+          },
+        ],
+      },
+      "oxlint": {
+        "description": "Runs oxlint against the codebase",
+        "name": "oxlint",
+        "steps": [
+          {
+            "exec": "oxlint --fix",
+            "receiveArgs": true,
           },
         ],
       },
@@ -1211,7 +970,7 @@ use-node-version=26.9.0
               "--peer",
               "--no-deprecated",
               "--dep=dev,prod,peer,optional",
-              "--filter=@gplassard/projen-extensions,@stylistic/eslint-plugin,@types/node,eslint,eslint-import-resolver-typescript,eslint-plugin-import,eslint-plugin-unused-imports,projen,tsx,vitest",
+              "--filter=@gplassard/projen-extensions,@types/node,oxlint,projen,tsx,vitest",
             ],
           },
           {
@@ -1222,15 +981,9 @@ use-node-version=26.9.0
               "yarn",
               "upgrade",
               "@gplassard/projen-extensions",
-              "@stylistic/eslint-plugin",
               "@types/node",
-              "@typescript-eslint/eslint-plugin",
-              "@typescript-eslint/parser",
               "constructs",
-              "eslint",
-              "eslint-import-resolver-typescript",
-              "eslint-plugin-import",
-              "eslint-plugin-unused-imports",
+              "oxlint",
               "projen",
               "tsx",
               "typescript",
@@ -1468,15 +1221,9 @@ use-node-version=26.9.0
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "npx projen".",
     "devDependencies": {
       "@gplassard/projen-extensions": "*",
-      "@stylistic/eslint-plugin": "*",
       "@types/node": "*",
-      "@typescript-eslint/eslint-plugin": "^8",
-      "@typescript-eslint/parser": "^8",
       "constructs": "^10.0.0",
-      "eslint": "*",
-      "eslint-import-resolver-typescript": "*",
-      "eslint-plugin-import": "*",
-      "eslint-plugin-unused-imports": "*",
+      "oxlint": "*",
       "projen": "*",
       "tsx": "*",
       "typescript": "^6",
@@ -1502,7 +1249,7 @@ use-node-version=26.9.0
       "compile": "projen compile",
       "default": "projen default",
       "eject": "projen eject",
-      "eslint": "projen eslint",
+      "oxlint": "projen oxlint",
       "package": "projen package",
       "post-compile": "projen post-compile",
       "post-upgrade": "projen post-upgrade",
@@ -1644,9 +1391,7 @@ rulesets:
       "src/**/*.ts",
     ],
   },
-  "vitest.config.ts": "
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { defineConfig } from 'vitest/config';
+  "vitest.config.ts": "import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -1703,246 +1448,12 @@ exports[`TypescriptApplicationProject with default settings > can work with rele
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "name": "test-project",
   },
-  ".eslintrc.json": {
-    "env": {
-      "jest": true,
-      "node": true,
-    },
-    "extends": [
-      "plugin:import/typescript",
-    ],
-    "ignorePatterns": [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
-      "!.projenrc.ts",
-      "!projenrc/**/*.ts",
-    ],
-    "overrides": [
-      {
-        "files": [
-          ".projenrc.ts",
-        ],
-        "rules": {
-          "@typescript-eslint/no-require-imports": "off",
-          "import/no-extraneous-dependencies": "off",
-        },
-      },
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "ecmaVersion": 2018,
-      "projectService": {
-        "allowDefaultProject": [
-          ".projenrc.ts",
-        ],
-        "defaultProject": "./tsconfig.json",
-      },
-      "sourceType": "module",
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "import",
-      "@stylistic",
-      "eslint-plugin-unused-imports",
-    ],
-    "root": true,
-    "rules": {
-      "@stylistic/array-bracket-newline": [
-        "error",
-        "consistent",
-      ],
-      "@stylistic/array-bracket-spacing": [
-        "error",
-        "never",
-      ],
-      "@stylistic/brace-style": [
-        "error",
-        "1tbs",
-        {
-          "allowSingleLine": true,
-        },
-      ],
-      "@stylistic/comma-dangle": [
-        "error",
-        "always-multiline",
-      ],
-      "@stylistic/comma-spacing": [
-        "error",
-        {
-          "after": true,
-          "before": false,
-        },
-      ],
-      "@stylistic/indent": [
-        "error",
-        2,
-      ],
-      "@stylistic/key-spacing": [
-        "error",
-      ],
-      "@stylistic/keyword-spacing": [
-        "error",
-      ],
-      "@stylistic/max-len": [
-        "error",
-        {
-          "code": 150,
-          "ignoreComments": true,
-          "ignoreRegExpLiterals": true,
-          "ignoreStrings": true,
-          "ignoreTemplateLiterals": true,
-          "ignoreUrls": true,
-        },
-      ],
-      "@stylistic/member-delimiter-style": [
-        "error",
-      ],
-      "@stylistic/no-multi-spaces": [
-        "error",
-        {
-          "ignoreEOLComments": false,
-        },
-      ],
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-      ],
-      "@stylistic/no-trailing-spaces": [
-        "error",
-      ],
-      "@stylistic/object-curly-newline": [
-        "error",
-        {
-          "consistent": true,
-          "multiline": true,
-        },
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always",
-      ],
-      "@stylistic/object-property-newline": [
-        "error",
-        {
-          "allowAllPropertiesOnSameLine": true,
-        },
-      ],
-      "@stylistic/quote-props": [
-        "error",
-        "consistent-as-needed",
-      ],
-      "@stylistic/quotes": [
-        "error",
-        "single",
-        {
-          "avoidEscape": true,
-        },
-      ],
-      "@stylistic/semi": [
-        "error",
-        "always",
-      ],
-      "@stylistic/space-before-blocks": [
-        "error",
-      ],
-      "@typescript-eslint/member-ordering": [
-        "error",
-        {
-          "default": [
-            "public-static-field",
-            "public-static-method",
-            "protected-static-field",
-            "protected-static-method",
-            "private-static-field",
-            "private-static-method",
-            "field",
-            "constructor",
-            "method",
-          ],
-        },
-      ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-require-imports": "error",
-      "@typescript-eslint/no-shadow": "error",
-      "@typescript-eslint/return-await": "error",
-      "curly": [
-        "error",
-        "multi-line",
-        "consistent",
-      ],
-      "dot-notation": [
-        "error",
-      ],
-      "import/no-duplicates": [
-        "error",
-      ],
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          "devDependencies": [
-            "**/test/**",
-            "**/build-tools/**",
-            "**/*.test.ts",
-            "**/*.test.tsx",
-            ".projenrc.ts",
-            "projenrc/**/*.ts",
-          ],
-          "optionalDependencies": false,
-          "peerDependencies": true,
-        },
-      ],
-      "import/no-unresolved": [
-        "error",
-      ],
-      "import/order": [
-        "warn",
-        {
-          "alphabetize": {
-            "caseInsensitive": true,
-            "order": "asc",
-          },
-          "groups": [
-            "builtin",
-            "external",
-          ],
-        },
-      ],
-      "no-bitwise": [
-        "error",
-      ],
-      "no-return-await": [
-        "off",
-      ],
-      "no-shadow": [
-        "off",
-      ],
-      "unused-imports/no-unused-imports": "error",
-    },
-    "settings": {
-      "import/parsers": {
-        "@typescript-eslint/parser": [
-          ".ts",
-          ".tsx",
-        ],
-      },
-      "import/resolver": {
-        "node": {},
-        "typescript": {
-          "alwaysTryTypes": true,
-          "project": "./tsconfig.json",
-        },
-      },
-    },
-  },
   ".gitattributes": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".
 
 * text=auto eol=lf
 *.snap linguist-generated
 /.devcontainer/devcontainer-lock.json linguist-generated
 /.devcontainer/devcontainer.json linguist-generated linguist-language=JSON-with-Comments
-/.eslintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.gitattributes linguist-generated
 /.github/pull_request_template.md linguist-generated
 /.github/workflows/build.yml linguist-generated
@@ -1958,6 +1469,7 @@ exports[`TypescriptApplicationProject with default settings > can work with rele
 /.ncurc.js linguist-generated
 /.npmignore linguist-generated
 /.npmrc linguist-generated
+/.oxlintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.projen/** linguist-generated
 /.projen/deps.json linguist-generated
 /.projen/files.json linguist-generated
@@ -2023,7 +1535,7 @@ jobs:
       - name: build-tests
         run: pnpm run test:compile
       - name: lint
-        run: npx projen eslint
+        run: npx projen oxlint
       - name: Find mutations
         id: self_mutation
         run: |-
@@ -2596,7 +2108,6 @@ junit.xml
 !/src/
 /lib
 /dist/
-!/.eslintrc.json
 !/projenrc/tsconfig.json
 !/.npmrc
 !/.ncurc.js
@@ -2611,6 +2122,7 @@ junit.xml
 !/static-analysis.datadog.yaml
 !/.github/workflows/datadog-secret-scanning.yml
 !/.github/workflows/datadog-infra-as-code-security.yml
+!/.oxlintrc.json
 install_test_visibility.sh
 !/.projenrc.ts
 ",
@@ -2636,8 +2148,8 @@ dist
 /.idea/
 /.projenrc.js
 tsconfig.tsbuildinfo
-/.eslintrc.json
 /projenrc/tsconfig.json
+/.oxlintrc.json
 /.gitattributes
 /.projenrc.ts
 /projenrc
@@ -2647,6 +2159,40 @@ tsconfig.tsbuildinfo
 @gplassard:registry=https://npm.pkg.github.com
 use-node-version=26.9.0
 ",
+  ".oxlintrc.json": {
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "categories": {
+      "correctness": "error",
+    },
+    "env": {
+      "node": true,
+    },
+    "ignorePatterns": [
+      "node_modules/**",
+      "lib/**",
+      "dist/**",
+      "coverage/**",
+      "*.js",
+      "*.d.ts",
+      "*.generated.ts",
+    ],
+    "plugins": [
+      "typescript",
+      "import",
+      "unicorn",
+      "oxc",
+    ],
+    "rules": {
+      "import/no-duplicates": "error",
+      "no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_",
+        },
+      ],
+      "typescript/no-require-imports": "error",
+    },
+  },
   ".projen/deps.json": {
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".",
     "dependencies": [
@@ -2655,22 +2201,8 @@ use-node-version=26.9.0
         "type": "build",
       },
       {
-        "name": "@stylistic/eslint-plugin",
-        "type": "build",
-      },
-      {
         "name": "@types/node",
         "type": "build",
-      },
-      {
-        "name": "@typescript-eslint/eslint-plugin",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "@typescript-eslint/parser",
-        "type": "build",
-        "version": "^8",
       },
       {
         "name": "commit-and-tag-version",
@@ -2683,19 +2215,7 @@ use-node-version=26.9.0
         "version": "^10.0.0",
       },
       {
-        "name": "eslint",
-        "type": "build",
-      },
-      {
-        "name": "eslint-import-resolver-typescript",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-import",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-unused-imports",
+        "name": "oxlint",
         "type": "build",
       },
       {
@@ -2722,7 +2242,6 @@ use-node-version=26.9.0
     "files": [
       ".devcontainer/devcontainer-lock.json",
       ".devcontainer/devcontainer.json",
-      ".eslintrc.json",
       ".gitattributes",
       ".github/pull_request_template.md",
       ".github/workflows/build.yml",
@@ -2738,6 +2257,7 @@ use-node-version=26.9.0
       ".ncurc.js",
       ".npmignore",
       ".npmrc",
+      ".oxlintrc.json",
       ".projen/deps.json",
       ".projen/files.json",
       ".projen/tasks.json",
@@ -2930,32 +2450,6 @@ use-node-version=26.9.0
           },
         ],
       },
-      "eslint": {
-        "description": "Runs eslint against the codebase",
-        "env": {
-          "ESLINT_USE_FLAT_CONFIG": "false",
-          "NODE_NO_WARNINGS": "1",
-        },
-        "name": "eslint",
-        "steps": [
-          {
-            "execArgs": [
-              "eslint",
-              "--ext",
-              ".ts,.tsx",
-              "--fix",
-              "--no-error-on-unmatched-pattern",
-              "$@",
-              "src",
-              "test",
-              "build-tools",
-              "projenrc",
-              ".projenrc.ts",
-            ],
-            "receiveArgs": true,
-          },
-        ],
-      },
       "install": {
         "description": "Install project dependencies and update lockfile (non-frozen)",
         "name": "install",
@@ -2971,6 +2465,16 @@ use-node-version=26.9.0
         "steps": [
           {
             "exec": "pnpm i --frozen-lockfile",
+          },
+        ],
+      },
+      "oxlint": {
+        "description": "Runs oxlint against the codebase",
+        "name": "oxlint",
+        "steps": [
+          {
+            "exec": "oxlint --fix",
+            "receiveArgs": true,
           },
         ],
       },
@@ -3109,7 +2613,7 @@ use-node-version=26.9.0
               "--peer",
               "--no-deprecated",
               "--dep=dev,prod,peer,optional",
-              "--filter=@gplassard/projen-extensions,@stylistic/eslint-plugin,@types/node,eslint,eslint-import-resolver-typescript,eslint-plugin-import,eslint-plugin-unused-imports,projen,tsx,vitest",
+              "--filter=@gplassard/projen-extensions,@types/node,oxlint,projen,tsx,vitest",
             ],
           },
           {
@@ -3120,16 +2624,10 @@ use-node-version=26.9.0
               "pnpm",
               "update",
               "@gplassard/projen-extensions",
-              "@stylistic/eslint-plugin",
               "@types/node",
-              "@typescript-eslint/eslint-plugin",
-              "@typescript-eslint/parser",
               "commit-and-tag-version",
               "constructs",
-              "eslint",
-              "eslint-import-resolver-typescript",
-              "eslint-plugin-import",
-              "eslint-plugin-unused-imports",
+              "oxlint",
               "projen",
               "tsx",
               "typescript",
@@ -3367,16 +2865,10 @@ use-node-version=26.9.0
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".",
     "devDependencies": {
       "@gplassard/projen-extensions": "*",
-      "@stylistic/eslint-plugin": "*",
       "@types/node": "*",
-      "@typescript-eslint/eslint-plugin": "^8",
-      "@typescript-eslint/parser": "^8",
       "commit-and-tag-version": "^13",
       "constructs": "^10.0.0",
-      "eslint": "*",
-      "eslint-import-resolver-typescript": "*",
-      "eslint-plugin-import": "*",
-      "eslint-plugin-unused-imports": "*",
+      "oxlint": "*",
       "projen": "*",
       "tsx": "*",
       "typescript": "^6",
@@ -3406,7 +2898,7 @@ use-node-version=26.9.0
       "compile": "projen compile",
       "default": "projen default",
       "eject": "projen eject",
-      "eslint": "projen eslint",
+      "oxlint": "projen oxlint",
       "package": "projen package",
       "post-compile": "projen post-compile",
       "post-upgrade": "projen post-upgrade",
@@ -3559,9 +3051,7 @@ rulesets:
       "src/**/*.ts",
     ],
   },
-  "vitest.config.ts": "
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { defineConfig } from 'vitest/config';
+  "vitest.config.ts": "import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -3618,246 +3108,12 @@ exports[`TypescriptApplicationProject with default settings > creates preview wo
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "name": "test-project",
   },
-  ".eslintrc.json": {
-    "env": {
-      "jest": true,
-      "node": true,
-    },
-    "extends": [
-      "plugin:import/typescript",
-    ],
-    "ignorePatterns": [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
-      "!.projenrc.ts",
-      "!projenrc/**/*.ts",
-    ],
-    "overrides": [
-      {
-        "files": [
-          ".projenrc.ts",
-        ],
-        "rules": {
-          "@typescript-eslint/no-require-imports": "off",
-          "import/no-extraneous-dependencies": "off",
-        },
-      },
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "ecmaVersion": 2018,
-      "projectService": {
-        "allowDefaultProject": [
-          ".projenrc.ts",
-        ],
-        "defaultProject": "./tsconfig.json",
-      },
-      "sourceType": "module",
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "import",
-      "@stylistic",
-      "eslint-plugin-unused-imports",
-    ],
-    "root": true,
-    "rules": {
-      "@stylistic/array-bracket-newline": [
-        "error",
-        "consistent",
-      ],
-      "@stylistic/array-bracket-spacing": [
-        "error",
-        "never",
-      ],
-      "@stylistic/brace-style": [
-        "error",
-        "1tbs",
-        {
-          "allowSingleLine": true,
-        },
-      ],
-      "@stylistic/comma-dangle": [
-        "error",
-        "always-multiline",
-      ],
-      "@stylistic/comma-spacing": [
-        "error",
-        {
-          "after": true,
-          "before": false,
-        },
-      ],
-      "@stylistic/indent": [
-        "error",
-        2,
-      ],
-      "@stylistic/key-spacing": [
-        "error",
-      ],
-      "@stylistic/keyword-spacing": [
-        "error",
-      ],
-      "@stylistic/max-len": [
-        "error",
-        {
-          "code": 150,
-          "ignoreComments": true,
-          "ignoreRegExpLiterals": true,
-          "ignoreStrings": true,
-          "ignoreTemplateLiterals": true,
-          "ignoreUrls": true,
-        },
-      ],
-      "@stylistic/member-delimiter-style": [
-        "error",
-      ],
-      "@stylistic/no-multi-spaces": [
-        "error",
-        {
-          "ignoreEOLComments": false,
-        },
-      ],
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-      ],
-      "@stylistic/no-trailing-spaces": [
-        "error",
-      ],
-      "@stylistic/object-curly-newline": [
-        "error",
-        {
-          "consistent": true,
-          "multiline": true,
-        },
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always",
-      ],
-      "@stylistic/object-property-newline": [
-        "error",
-        {
-          "allowAllPropertiesOnSameLine": true,
-        },
-      ],
-      "@stylistic/quote-props": [
-        "error",
-        "consistent-as-needed",
-      ],
-      "@stylistic/quotes": [
-        "error",
-        "single",
-        {
-          "avoidEscape": true,
-        },
-      ],
-      "@stylistic/semi": [
-        "error",
-        "always",
-      ],
-      "@stylistic/space-before-blocks": [
-        "error",
-      ],
-      "@typescript-eslint/member-ordering": [
-        "error",
-        {
-          "default": [
-            "public-static-field",
-            "public-static-method",
-            "protected-static-field",
-            "protected-static-method",
-            "private-static-field",
-            "private-static-method",
-            "field",
-            "constructor",
-            "method",
-          ],
-        },
-      ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-require-imports": "error",
-      "@typescript-eslint/no-shadow": "error",
-      "@typescript-eslint/return-await": "error",
-      "curly": [
-        "error",
-        "multi-line",
-        "consistent",
-      ],
-      "dot-notation": [
-        "error",
-      ],
-      "import/no-duplicates": [
-        "error",
-      ],
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          "devDependencies": [
-            "**/test/**",
-            "**/build-tools/**",
-            "**/*.test.ts",
-            "**/*.test.tsx",
-            ".projenrc.ts",
-            "projenrc/**/*.ts",
-          ],
-          "optionalDependencies": false,
-          "peerDependencies": true,
-        },
-      ],
-      "import/no-unresolved": [
-        "error",
-      ],
-      "import/order": [
-        "warn",
-        {
-          "alphabetize": {
-            "caseInsensitive": true,
-            "order": "asc",
-          },
-          "groups": [
-            "builtin",
-            "external",
-          ],
-        },
-      ],
-      "no-bitwise": [
-        "error",
-      ],
-      "no-return-await": [
-        "off",
-      ],
-      "no-shadow": [
-        "off",
-      ],
-      "unused-imports/no-unused-imports": "error",
-    },
-    "settings": {
-      "import/parsers": {
-        "@typescript-eslint/parser": [
-          ".ts",
-          ".tsx",
-        ],
-      },
-      "import/resolver": {
-        "node": {},
-        "typescript": {
-          "alwaysTryTypes": true,
-          "project": "./tsconfig.json",
-        },
-      },
-    },
-  },
   ".gitattributes": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".
 
 * text=auto eol=lf
 *.snap linguist-generated
 /.devcontainer/devcontainer-lock.json linguist-generated
 /.devcontainer/devcontainer.json linguist-generated linguist-language=JSON-with-Comments
-/.eslintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.gitattributes linguist-generated
 /.github/pull_request_template.md linguist-generated
 /.github/workflows/build.yml linguist-generated
@@ -3874,6 +3130,7 @@ exports[`TypescriptApplicationProject with default settings > creates preview wo
 /.ncurc.js linguist-generated
 /.npmignore linguist-generated
 /.npmrc linguist-generated
+/.oxlintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.projen/** linguist-generated
 /.projen/deps.json linguist-generated
 /.projen/files.json linguist-generated
@@ -3939,7 +3196,7 @@ jobs:
       - name: build-tests
         run: pnpm run test:compile
       - name: lint
-        run: npx projen eslint
+        run: npx projen oxlint
       - name: Find mutations
         id: self_mutation
         run: |-
@@ -4803,7 +4060,6 @@ junit.xml
 !/src/
 /lib
 /dist/
-!/.eslintrc.json
 !/projenrc/tsconfig.json
 !/.github/workflows/deploy-website.yml
 !/.github/workflows/preview-website.yml
@@ -4820,6 +4076,7 @@ junit.xml
 !/static-analysis.datadog.yaml
 !/.github/workflows/datadog-secret-scanning.yml
 !/.github/workflows/datadog-infra-as-code-security.yml
+!/.oxlintrc.json
 install_test_visibility.sh
 !/.projenrc.ts
 ",
@@ -4843,8 +4100,8 @@ dist
 /.idea/
 /.projenrc.js
 tsconfig.tsbuildinfo
-/.eslintrc.json
 /projenrc/tsconfig.json
+/.oxlintrc.json
 /.gitattributes
 /.projenrc.ts
 /projenrc
@@ -4854,6 +4111,40 @@ tsconfig.tsbuildinfo
 @gplassard:registry=https://npm.pkg.github.com
 use-node-version=26.9.0
 ",
+  ".oxlintrc.json": {
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "categories": {
+      "correctness": "error",
+    },
+    "env": {
+      "node": true,
+    },
+    "ignorePatterns": [
+      "node_modules/**",
+      "lib/**",
+      "dist/**",
+      "coverage/**",
+      "*.js",
+      "*.d.ts",
+      "*.generated.ts",
+    ],
+    "plugins": [
+      "typescript",
+      "import",
+      "unicorn",
+      "oxc",
+    ],
+    "rules": {
+      "import/no-duplicates": "error",
+      "no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_",
+        },
+      ],
+      "typescript/no-require-imports": "error",
+    },
+  },
   ".projen/deps.json": {
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".",
     "dependencies": [
@@ -4862,22 +4153,8 @@ use-node-version=26.9.0
         "type": "build",
       },
       {
-        "name": "@stylistic/eslint-plugin",
-        "type": "build",
-      },
-      {
         "name": "@types/node",
         "type": "build",
-      },
-      {
-        "name": "@typescript-eslint/eslint-plugin",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "@typescript-eslint/parser",
-        "type": "build",
-        "version": "^8",
       },
       {
         "name": "constructs",
@@ -4885,19 +4162,7 @@ use-node-version=26.9.0
         "version": "^10.0.0",
       },
       {
-        "name": "eslint",
-        "type": "build",
-      },
-      {
-        "name": "eslint-import-resolver-typescript",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-import",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-unused-imports",
+        "name": "oxlint",
         "type": "build",
       },
       {
@@ -4924,7 +4189,6 @@ use-node-version=26.9.0
     "files": [
       ".devcontainer/devcontainer-lock.json",
       ".devcontainer/devcontainer.json",
-      ".eslintrc.json",
       ".gitattributes",
       ".github/pull_request_template.md",
       ".github/workflows/build.yml",
@@ -4941,6 +4205,7 @@ use-node-version=26.9.0
       ".ncurc.js",
       ".npmignore",
       ".npmrc",
+      ".oxlintrc.json",
       ".projen/deps.json",
       ".projen/files.json",
       ".projen/tasks.json",
@@ -5093,32 +4358,6 @@ use-node-version=26.9.0
           },
         ],
       },
-      "eslint": {
-        "description": "Runs eslint against the codebase",
-        "env": {
-          "ESLINT_USE_FLAT_CONFIG": "false",
-          "NODE_NO_WARNINGS": "1",
-        },
-        "name": "eslint",
-        "steps": [
-          {
-            "execArgs": [
-              "eslint",
-              "--ext",
-              ".ts,.tsx",
-              "--fix",
-              "--no-error-on-unmatched-pattern",
-              "$@",
-              "src",
-              "test",
-              "build-tools",
-              "projenrc",
-              ".projenrc.ts",
-            ],
-            "receiveArgs": true,
-          },
-        ],
-      },
       "install": {
         "description": "Install project dependencies and update lockfile (non-frozen)",
         "name": "install",
@@ -5134,6 +4373,16 @@ use-node-version=26.9.0
         "steps": [
           {
             "exec": "pnpm i --frozen-lockfile",
+          },
+        ],
+      },
+      "oxlint": {
+        "description": "Runs oxlint against the codebase",
+        "name": "oxlint",
+        "steps": [
+          {
+            "exec": "oxlint --fix",
+            "receiveArgs": true,
           },
         ],
       },
@@ -5226,7 +4475,7 @@ use-node-version=26.9.0
               "--peer",
               "--no-deprecated",
               "--dep=dev,prod,peer,optional",
-              "--filter=@gplassard/projen-extensions,@stylistic/eslint-plugin,@types/node,eslint,eslint-import-resolver-typescript,eslint-plugin-import,eslint-plugin-unused-imports,projen,tsx,vitest",
+              "--filter=@gplassard/projen-extensions,@types/node,oxlint,projen,tsx,vitest",
             ],
           },
           {
@@ -5237,15 +4486,9 @@ use-node-version=26.9.0
               "pnpm",
               "update",
               "@gplassard/projen-extensions",
-              "@stylistic/eslint-plugin",
               "@types/node",
-              "@typescript-eslint/eslint-plugin",
-              "@typescript-eslint/parser",
               "constructs",
-              "eslint",
-              "eslint-import-resolver-typescript",
-              "eslint-plugin-import",
-              "eslint-plugin-unused-imports",
+              "oxlint",
               "projen",
               "tsx",
               "typescript",
@@ -5483,15 +4726,9 @@ use-node-version=26.9.0
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".",
     "devDependencies": {
       "@gplassard/projen-extensions": "*",
-      "@stylistic/eslint-plugin": "*",
       "@types/node": "*",
-      "@typescript-eslint/eslint-plugin": "^8",
-      "@typescript-eslint/parser": "^8",
       "constructs": "^10.0.0",
-      "eslint": "*",
-      "eslint-import-resolver-typescript": "*",
-      "eslint-plugin-import": "*",
-      "eslint-plugin-unused-imports": "*",
+      "oxlint": "*",
       "projen": "*",
       "tsx": "*",
       "typescript": "^6",
@@ -5519,7 +4756,7 @@ use-node-version=26.9.0
       "compile": "projen compile",
       "default": "projen default",
       "eject": "projen eject",
-      "eslint": "projen eslint",
+      "oxlint": "projen oxlint",
       "package": "projen package",
       "post-compile": "projen post-compile",
       "post-upgrade": "projen post-upgrade",
@@ -5670,9 +4907,7 @@ rulesets:
       "src/**/*.ts",
     ],
   },
-  "vitest.config.ts": "
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { defineConfig } from 'vitest/config';
+  "vitest.config.ts": "import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -5729,246 +4964,12 @@ exports[`TypescriptApplicationProject with default settings > supports options 1
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "name": "test-project",
   },
-  ".eslintrc.json": {
-    "env": {
-      "jest": true,
-      "node": true,
-    },
-    "extends": [
-      "plugin:import/typescript",
-    ],
-    "ignorePatterns": [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
-      "!.projenrc.ts",
-      "!projenrc/**/*.ts",
-    ],
-    "overrides": [
-      {
-        "files": [
-          ".projenrc.ts",
-        ],
-        "rules": {
-          "@typescript-eslint/no-require-imports": "off",
-          "import/no-extraneous-dependencies": "off",
-        },
-      },
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "ecmaVersion": 2018,
-      "projectService": {
-        "allowDefaultProject": [
-          ".projenrc.ts",
-        ],
-        "defaultProject": "./tsconfig.json",
-      },
-      "sourceType": "module",
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "import",
-      "@stylistic",
-      "eslint-plugin-unused-imports",
-    ],
-    "root": true,
-    "rules": {
-      "@stylistic/array-bracket-newline": [
-        "error",
-        "consistent",
-      ],
-      "@stylistic/array-bracket-spacing": [
-        "error",
-        "never",
-      ],
-      "@stylistic/brace-style": [
-        "error",
-        "1tbs",
-        {
-          "allowSingleLine": true,
-        },
-      ],
-      "@stylistic/comma-dangle": [
-        "error",
-        "always-multiline",
-      ],
-      "@stylistic/comma-spacing": [
-        "error",
-        {
-          "after": true,
-          "before": false,
-        },
-      ],
-      "@stylistic/indent": [
-        "error",
-        2,
-      ],
-      "@stylistic/key-spacing": [
-        "error",
-      ],
-      "@stylistic/keyword-spacing": [
-        "error",
-      ],
-      "@stylistic/max-len": [
-        "error",
-        {
-          "code": 150,
-          "ignoreComments": true,
-          "ignoreRegExpLiterals": true,
-          "ignoreStrings": true,
-          "ignoreTemplateLiterals": true,
-          "ignoreUrls": true,
-        },
-      ],
-      "@stylistic/member-delimiter-style": [
-        "error",
-      ],
-      "@stylistic/no-multi-spaces": [
-        "error",
-        {
-          "ignoreEOLComments": false,
-        },
-      ],
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-      ],
-      "@stylistic/no-trailing-spaces": [
-        "error",
-      ],
-      "@stylistic/object-curly-newline": [
-        "error",
-        {
-          "consistent": true,
-          "multiline": true,
-        },
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always",
-      ],
-      "@stylistic/object-property-newline": [
-        "error",
-        {
-          "allowAllPropertiesOnSameLine": true,
-        },
-      ],
-      "@stylistic/quote-props": [
-        "error",
-        "consistent-as-needed",
-      ],
-      "@stylistic/quotes": [
-        "error",
-        "single",
-        {
-          "avoidEscape": true,
-        },
-      ],
-      "@stylistic/semi": [
-        "error",
-        "always",
-      ],
-      "@stylistic/space-before-blocks": [
-        "error",
-      ],
-      "@typescript-eslint/member-ordering": [
-        "error",
-        {
-          "default": [
-            "public-static-field",
-            "public-static-method",
-            "protected-static-field",
-            "protected-static-method",
-            "private-static-field",
-            "private-static-method",
-            "field",
-            "constructor",
-            "method",
-          ],
-        },
-      ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-require-imports": "error",
-      "@typescript-eslint/no-shadow": "error",
-      "@typescript-eslint/return-await": "error",
-      "curly": [
-        "error",
-        "multi-line",
-        "consistent",
-      ],
-      "dot-notation": [
-        "error",
-      ],
-      "import/no-duplicates": [
-        "error",
-      ],
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          "devDependencies": [
-            "**/test/**",
-            "**/build-tools/**",
-            "**/*.test.ts",
-            "**/*.test.tsx",
-            ".projenrc.ts",
-            "projenrc/**/*.ts",
-          ],
-          "optionalDependencies": false,
-          "peerDependencies": true,
-        },
-      ],
-      "import/no-unresolved": [
-        "error",
-      ],
-      "import/order": [
-        "warn",
-        {
-          "alphabetize": {
-            "caseInsensitive": true,
-            "order": "asc",
-          },
-          "groups": [
-            "builtin",
-            "external",
-          ],
-        },
-      ],
-      "no-bitwise": [
-        "error",
-      ],
-      "no-return-await": [
-        "off",
-      ],
-      "no-shadow": [
-        "off",
-      ],
-      "unused-imports/no-unused-imports": "error",
-    },
-    "settings": {
-      "import/parsers": {
-        "@typescript-eslint/parser": [
-          ".ts",
-          ".tsx",
-        ],
-      },
-      "import/resolver": {
-        "node": {},
-        "typescript": {
-          "alwaysTryTypes": true,
-          "project": "./tsconfig.json",
-        },
-      },
-    },
-  },
   ".gitattributes": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".
 
 * text=auto eol=lf
 *.snap linguist-generated
 /.devcontainer/devcontainer-lock.json linguist-generated
 /.devcontainer/devcontainer.json linguist-generated linguist-language=JSON-with-Comments
-/.eslintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.gitattributes linguist-generated
 /.github/pull_request_template.md linguist-generated
 /.github/workflows/build.yml linguist-generated
@@ -5984,6 +4985,7 @@ exports[`TypescriptApplicationProject with default settings > supports options 1
 /.ncurc.js linguist-generated
 /.npmignore linguist-generated
 /.npmrc linguist-generated
+/.oxlintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.projen/** linguist-generated
 /.projen/deps.json linguist-generated
 /.projen/files.json linguist-generated
@@ -6053,7 +5055,7 @@ jobs:
       - name: build-tests
         run: pnpm run test:compile
       - name: lint
-        run: npx projen eslint
+        run: npx projen oxlint
       - name: Find mutations
         id: self_mutation
         run: |-
@@ -6553,7 +5555,6 @@ junit.xml
 !/src/
 /lib
 /dist/
-!/.eslintrc.json
 !/projenrc/tsconfig.json
 .scratch
 !/AGENTS.md
@@ -6574,6 +5575,7 @@ junit.xml
 !/static-analysis.datadog.yaml
 !/.github/workflows/datadog-secret-scanning.yml
 !/.github/workflows/datadog-infra-as-code-security.yml
+!/.oxlintrc.json
 install_test_visibility.sh
 !/.projenrc.ts
 ",
@@ -6597,8 +5599,8 @@ dist
 /.idea/
 /.projenrc.js
 tsconfig.tsbuildinfo
-/.eslintrc.json
 /projenrc/tsconfig.json
+/.oxlintrc.json
 /.gitattributes
 /.projenrc.ts
 /projenrc
@@ -6608,6 +5610,40 @@ tsconfig.tsbuildinfo
 @gplassard:registry=https://npm.pkg.github.com
 use-node-version=26.9.0
 ",
+  ".oxlintrc.json": {
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "categories": {
+      "correctness": "error",
+    },
+    "env": {
+      "node": true,
+    },
+    "ignorePatterns": [
+      "node_modules/**",
+      "lib/**",
+      "dist/**",
+      "coverage/**",
+      "*.js",
+      "*.d.ts",
+      "*.generated.ts",
+    ],
+    "plugins": [
+      "typescript",
+      "import",
+      "unicorn",
+      "oxc",
+    ],
+    "rules": {
+      "import/no-duplicates": "error",
+      "no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_",
+        },
+      ],
+      "typescript/no-require-imports": "error",
+    },
+  },
   ".projen/deps.json": {
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".",
     "dependencies": [
@@ -6616,22 +5652,8 @@ use-node-version=26.9.0
         "type": "build",
       },
       {
-        "name": "@stylistic/eslint-plugin",
-        "type": "build",
-      },
-      {
         "name": "@types/node",
         "type": "build",
-      },
-      {
-        "name": "@typescript-eslint/eslint-plugin",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "@typescript-eslint/parser",
-        "type": "build",
-        "version": "^8",
       },
       {
         "name": "constructs",
@@ -6639,19 +5661,7 @@ use-node-version=26.9.0
         "version": "^10.0.0",
       },
       {
-        "name": "eslint",
-        "type": "build",
-      },
-      {
-        "name": "eslint-import-resolver-typescript",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-import",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-unused-imports",
+        "name": "oxlint",
         "type": "build",
       },
       {
@@ -6678,7 +5688,6 @@ use-node-version=26.9.0
     "files": [
       ".devcontainer/devcontainer-lock.json",
       ".devcontainer/devcontainer.json",
-      ".eslintrc.json",
       ".gitattributes",
       ".github/pull_request_template.md",
       ".github/workflows/build.yml",
@@ -6694,6 +5703,7 @@ use-node-version=26.9.0
       ".ncurc.js",
       ".npmignore",
       ".npmrc",
+      ".oxlintrc.json",
       ".projen/deps.json",
       ".projen/files.json",
       ".projen/tasks.json",
@@ -6850,32 +5860,6 @@ use-node-version=26.9.0
           },
         ],
       },
-      "eslint": {
-        "description": "Runs eslint against the codebase",
-        "env": {
-          "ESLINT_USE_FLAT_CONFIG": "false",
-          "NODE_NO_WARNINGS": "1",
-        },
-        "name": "eslint",
-        "steps": [
-          {
-            "execArgs": [
-              "eslint",
-              "--ext",
-              ".ts,.tsx",
-              "--fix",
-              "--no-error-on-unmatched-pattern",
-              "$@",
-              "src",
-              "test",
-              "build-tools",
-              "projenrc",
-              ".projenrc.ts",
-            ],
-            "receiveArgs": true,
-          },
-        ],
-      },
       "install": {
         "description": "Install project dependencies and update lockfile (non-frozen)",
         "name": "install",
@@ -6891,6 +5875,16 @@ use-node-version=26.9.0
         "steps": [
           {
             "exec": "pnpm i --frozen-lockfile",
+          },
+        ],
+      },
+      "oxlint": {
+        "description": "Runs oxlint against the codebase",
+        "name": "oxlint",
+        "steps": [
+          {
+            "exec": "oxlint --fix",
+            "receiveArgs": true,
           },
         ],
       },
@@ -6983,7 +5977,7 @@ use-node-version=26.9.0
               "--peer",
               "--no-deprecated",
               "--dep=dev,prod,peer,optional",
-              "--filter=@gplassard/projen-extensions,@stylistic/eslint-plugin,@types/node,eslint,eslint-import-resolver-typescript,eslint-plugin-import,eslint-plugin-unused-imports,projen,tsx,vitest",
+              "--filter=@gplassard/projen-extensions,@types/node,oxlint,projen,tsx,vitest",
             ],
           },
           {
@@ -6994,15 +5988,9 @@ use-node-version=26.9.0
               "pnpm",
               "update",
               "@gplassard/projen-extensions",
-              "@stylistic/eslint-plugin",
               "@types/node",
-              "@typescript-eslint/eslint-plugin",
-              "@typescript-eslint/parser",
               "constructs",
-              "eslint",
-              "eslint-import-resolver-typescript",
-              "eslint-plugin-import",
-              "eslint-plugin-unused-imports",
+              "oxlint",
               "projen",
               "tsx",
               "typescript",
@@ -7318,15 +6306,9 @@ The five canonical triage roles and the strings they map to in our issue tracker
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".",
     "devDependencies": {
       "@gplassard/projen-extensions": "*",
-      "@stylistic/eslint-plugin": "*",
       "@types/node": "*",
-      "@typescript-eslint/eslint-plugin": "^8",
-      "@typescript-eslint/parser": "^8",
       "constructs": "^10.0.0",
-      "eslint": "*",
-      "eslint-import-resolver-typescript": "*",
-      "eslint-plugin-import": "*",
-      "eslint-plugin-unused-imports": "*",
+      "oxlint": "*",
       "projen": "*",
       "tsx": "*",
       "typescript": "^6",
@@ -7354,7 +6336,7 @@ The five canonical triage roles and the strings they map to in our issue tracker
       "compile": "projen compile",
       "default": "projen default",
       "eject": "projen eject",
-      "eslint": "projen eslint",
+      "oxlint": "projen oxlint",
       "package": "projen package",
       "post-compile": "projen post-compile",
       "post-upgrade": "projen post-upgrade",
@@ -7505,9 +6487,7 @@ rulesets:
       "src/**/*.ts",
     ],
   },
-  "vitest.config.ts": "
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { defineConfig } from 'vitest/config';
+  "vitest.config.ts": "import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -7564,246 +6544,12 @@ exports[`TypescriptApplicationProject with default settings > synthesizes 1`] = 
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "name": "test-project",
   },
-  ".eslintrc.json": {
-    "env": {
-      "jest": true,
-      "node": true,
-    },
-    "extends": [
-      "plugin:import/typescript",
-    ],
-    "ignorePatterns": [
-      "*.js",
-      "*.d.ts",
-      "node_modules/",
-      "*.generated.ts",
-      "coverage",
-      "!.projenrc.ts",
-      "!projenrc/**/*.ts",
-    ],
-    "overrides": [
-      {
-        "files": [
-          ".projenrc.ts",
-        ],
-        "rules": {
-          "@typescript-eslint/no-require-imports": "off",
-          "import/no-extraneous-dependencies": "off",
-        },
-      },
-    ],
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "ecmaVersion": 2018,
-      "projectService": {
-        "allowDefaultProject": [
-          ".projenrc.ts",
-        ],
-        "defaultProject": "./tsconfig.json",
-      },
-      "sourceType": "module",
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "import",
-      "@stylistic",
-      "eslint-plugin-unused-imports",
-    ],
-    "root": true,
-    "rules": {
-      "@stylistic/array-bracket-newline": [
-        "error",
-        "consistent",
-      ],
-      "@stylistic/array-bracket-spacing": [
-        "error",
-        "never",
-      ],
-      "@stylistic/brace-style": [
-        "error",
-        "1tbs",
-        {
-          "allowSingleLine": true,
-        },
-      ],
-      "@stylistic/comma-dangle": [
-        "error",
-        "always-multiline",
-      ],
-      "@stylistic/comma-spacing": [
-        "error",
-        {
-          "after": true,
-          "before": false,
-        },
-      ],
-      "@stylistic/indent": [
-        "error",
-        2,
-      ],
-      "@stylistic/key-spacing": [
-        "error",
-      ],
-      "@stylistic/keyword-spacing": [
-        "error",
-      ],
-      "@stylistic/max-len": [
-        "error",
-        {
-          "code": 150,
-          "ignoreComments": true,
-          "ignoreRegExpLiterals": true,
-          "ignoreStrings": true,
-          "ignoreTemplateLiterals": true,
-          "ignoreUrls": true,
-        },
-      ],
-      "@stylistic/member-delimiter-style": [
-        "error",
-      ],
-      "@stylistic/no-multi-spaces": [
-        "error",
-        {
-          "ignoreEOLComments": false,
-        },
-      ],
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-      ],
-      "@stylistic/no-trailing-spaces": [
-        "error",
-      ],
-      "@stylistic/object-curly-newline": [
-        "error",
-        {
-          "consistent": true,
-          "multiline": true,
-        },
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always",
-      ],
-      "@stylistic/object-property-newline": [
-        "error",
-        {
-          "allowAllPropertiesOnSameLine": true,
-        },
-      ],
-      "@stylistic/quote-props": [
-        "error",
-        "consistent-as-needed",
-      ],
-      "@stylistic/quotes": [
-        "error",
-        "single",
-        {
-          "avoidEscape": true,
-        },
-      ],
-      "@stylistic/semi": [
-        "error",
-        "always",
-      ],
-      "@stylistic/space-before-blocks": [
-        "error",
-      ],
-      "@typescript-eslint/member-ordering": [
-        "error",
-        {
-          "default": [
-            "public-static-field",
-            "public-static-method",
-            "protected-static-field",
-            "protected-static-method",
-            "private-static-field",
-            "private-static-method",
-            "field",
-            "constructor",
-            "method",
-          ],
-        },
-      ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-require-imports": "error",
-      "@typescript-eslint/no-shadow": "error",
-      "@typescript-eslint/return-await": "error",
-      "curly": [
-        "error",
-        "multi-line",
-        "consistent",
-      ],
-      "dot-notation": [
-        "error",
-      ],
-      "import/no-duplicates": [
-        "error",
-      ],
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          "devDependencies": [
-            "**/test/**",
-            "**/build-tools/**",
-            "**/*.test.ts",
-            "**/*.test.tsx",
-            ".projenrc.ts",
-            "projenrc/**/*.ts",
-          ],
-          "optionalDependencies": false,
-          "peerDependencies": true,
-        },
-      ],
-      "import/no-unresolved": [
-        "error",
-      ],
-      "import/order": [
-        "warn",
-        {
-          "alphabetize": {
-            "caseInsensitive": true,
-            "order": "asc",
-          },
-          "groups": [
-            "builtin",
-            "external",
-          ],
-        },
-      ],
-      "no-bitwise": [
-        "error",
-      ],
-      "no-return-await": [
-        "off",
-      ],
-      "no-shadow": [
-        "off",
-      ],
-      "unused-imports/no-unused-imports": "error",
-    },
-    "settings": {
-      "import/parsers": {
-        "@typescript-eslint/parser": [
-          ".ts",
-          ".tsx",
-        ],
-      },
-      "import/resolver": {
-        "node": {},
-        "typescript": {
-          "alwaysTryTypes": true,
-          "project": "./tsconfig.json",
-        },
-      },
-    },
-  },
   ".gitattributes": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".
 
 * text=auto eol=lf
 *.snap linguist-generated
 /.devcontainer/devcontainer-lock.json linguist-generated
 /.devcontainer/devcontainer.json linguist-generated linguist-language=JSON-with-Comments
-/.eslintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.gitattributes linguist-generated
 /.github/pull_request_template.md linguist-generated
 /.github/workflows/build.yml linguist-generated
@@ -7818,6 +6564,7 @@ exports[`TypescriptApplicationProject with default settings > synthesizes 1`] = 
 /.ncurc.js linguist-generated
 /.npmignore linguist-generated
 /.npmrc linguist-generated
+/.oxlintrc.json linguist-generated linguist-language=JSON-with-Comments
 /.projen/** linguist-generated
 /.projen/deps.json linguist-generated
 /.projen/files.json linguist-generated
@@ -7883,7 +6630,7 @@ jobs:
       - name: build-tests
         run: pnpm run test:compile
       - name: lint
-        run: npx projen eslint
+        run: npx projen oxlint
       - name: Find mutations
         id: self_mutation
         run: |-
@@ -8320,7 +7067,6 @@ junit.xml
 !/src/
 /lib
 /dist/
-!/.eslintrc.json
 !/projenrc/tsconfig.json
 !/.npmrc
 !/.ncurc.js
@@ -8335,6 +7081,7 @@ junit.xml
 !/static-analysis.datadog.yaml
 !/.github/workflows/datadog-secret-scanning.yml
 !/.github/workflows/datadog-infra-as-code-security.yml
+!/.oxlintrc.json
 install_test_visibility.sh
 !/.projenrc.ts
 ",
@@ -8358,8 +7105,8 @@ dist
 /.idea/
 /.projenrc.js
 tsconfig.tsbuildinfo
-/.eslintrc.json
 /projenrc/tsconfig.json
+/.oxlintrc.json
 /.gitattributes
 /.projenrc.ts
 /projenrc
@@ -8369,6 +7116,40 @@ tsconfig.tsbuildinfo
 @gplassard:registry=https://npm.pkg.github.com
 use-node-version=26.9.0
 ",
+  ".oxlintrc.json": {
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "categories": {
+      "correctness": "error",
+    },
+    "env": {
+      "node": true,
+    },
+    "ignorePatterns": [
+      "node_modules/**",
+      "lib/**",
+      "dist/**",
+      "coverage/**",
+      "*.js",
+      "*.d.ts",
+      "*.generated.ts",
+    ],
+    "plugins": [
+      "typescript",
+      "import",
+      "unicorn",
+      "oxc",
+    ],
+    "rules": {
+      "import/no-duplicates": "error",
+      "no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_",
+        },
+      ],
+      "typescript/no-require-imports": "error",
+    },
+  },
   ".projen/deps.json": {
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".",
     "dependencies": [
@@ -8377,22 +7158,8 @@ use-node-version=26.9.0
         "type": "build",
       },
       {
-        "name": "@stylistic/eslint-plugin",
-        "type": "build",
-      },
-      {
         "name": "@types/node",
         "type": "build",
-      },
-      {
-        "name": "@typescript-eslint/eslint-plugin",
-        "type": "build",
-        "version": "^8",
-      },
-      {
-        "name": "@typescript-eslint/parser",
-        "type": "build",
-        "version": "^8",
       },
       {
         "name": "constructs",
@@ -8400,19 +7167,7 @@ use-node-version=26.9.0
         "version": "^10.0.0",
       },
       {
-        "name": "eslint",
-        "type": "build",
-      },
-      {
-        "name": "eslint-import-resolver-typescript",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-import",
-        "type": "build",
-      },
-      {
-        "name": "eslint-plugin-unused-imports",
+        "name": "oxlint",
         "type": "build",
       },
       {
@@ -8439,7 +7194,6 @@ use-node-version=26.9.0
     "files": [
       ".devcontainer/devcontainer-lock.json",
       ".devcontainer/devcontainer.json",
-      ".eslintrc.json",
       ".gitattributes",
       ".github/pull_request_template.md",
       ".github/workflows/build.yml",
@@ -8454,6 +7208,7 @@ use-node-version=26.9.0
       ".ncurc.js",
       ".npmignore",
       ".npmrc",
+      ".oxlintrc.json",
       ".projen/deps.json",
       ".projen/files.json",
       ".projen/tasks.json",
@@ -8606,32 +7361,6 @@ use-node-version=26.9.0
           },
         ],
       },
-      "eslint": {
-        "description": "Runs eslint against the codebase",
-        "env": {
-          "ESLINT_USE_FLAT_CONFIG": "false",
-          "NODE_NO_WARNINGS": "1",
-        },
-        "name": "eslint",
-        "steps": [
-          {
-            "execArgs": [
-              "eslint",
-              "--ext",
-              ".ts,.tsx",
-              "--fix",
-              "--no-error-on-unmatched-pattern",
-              "$@",
-              "src",
-              "test",
-              "build-tools",
-              "projenrc",
-              ".projenrc.ts",
-            ],
-            "receiveArgs": true,
-          },
-        ],
-      },
       "install": {
         "description": "Install project dependencies and update lockfile (non-frozen)",
         "name": "install",
@@ -8647,6 +7376,16 @@ use-node-version=26.9.0
         "steps": [
           {
             "exec": "pnpm i --frozen-lockfile",
+          },
+        ],
+      },
+      "oxlint": {
+        "description": "Runs oxlint against the codebase",
+        "name": "oxlint",
+        "steps": [
+          {
+            "exec": "oxlint --fix",
+            "receiveArgs": true,
           },
         ],
       },
@@ -8739,7 +7478,7 @@ use-node-version=26.9.0
               "--peer",
               "--no-deprecated",
               "--dep=dev,prod,peer,optional",
-              "--filter=@gplassard/projen-extensions,@stylistic/eslint-plugin,@types/node,eslint,eslint-import-resolver-typescript,eslint-plugin-import,eslint-plugin-unused-imports,projen,tsx,vitest",
+              "--filter=@gplassard/projen-extensions,@types/node,oxlint,projen,tsx,vitest",
             ],
           },
           {
@@ -8750,15 +7489,9 @@ use-node-version=26.9.0
               "pnpm",
               "update",
               "@gplassard/projen-extensions",
-              "@stylistic/eslint-plugin",
               "@types/node",
-              "@typescript-eslint/eslint-plugin",
-              "@typescript-eslint/parser",
               "constructs",
-              "eslint",
-              "eslint-import-resolver-typescript",
-              "eslint-plugin-import",
-              "eslint-plugin-unused-imports",
+              "oxlint",
               "projen",
               "tsx",
               "typescript",
@@ -8996,15 +7729,9 @@ use-node-version=26.9.0
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".",
     "devDependencies": {
       "@gplassard/projen-extensions": "*",
-      "@stylistic/eslint-plugin": "*",
       "@types/node": "*",
-      "@typescript-eslint/eslint-plugin": "^8",
-      "@typescript-eslint/parser": "^8",
       "constructs": "^10.0.0",
-      "eslint": "*",
-      "eslint-import-resolver-typescript": "*",
-      "eslint-plugin-import": "*",
-      "eslint-plugin-unused-imports": "*",
+      "oxlint": "*",
       "projen": "*",
       "tsx": "*",
       "typescript": "^6",
@@ -9032,7 +7759,7 @@ use-node-version=26.9.0
       "compile": "projen compile",
       "default": "projen default",
       "eject": "projen eject",
-      "eslint": "projen eslint",
+      "oxlint": "projen oxlint",
       "package": "projen package",
       "post-compile": "projen post-compile",
       "post-upgrade": "projen post-upgrade",
@@ -9183,9 +7910,7 @@ rulesets:
       "src/**/*.ts",
     ],
   },
-  "vitest.config.ts": "
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { defineConfig } from 'vitest/config';
+  "vitest.config.ts": "import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
