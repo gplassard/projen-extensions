@@ -35,7 +35,7 @@ exports[`TypescriptLibraryProject with default settings > synthesizes 1`] = `
     },
     "features": {
       "ghcr.io/devcontainers/features/node:1": {
-        "pnpmVersion": "12.25.1",
+        "pnpmVersion": "12.31.0",
         "version": "26.9.0",
       },
       "ghcr.io/devcontainers/features/sshd:1": {
@@ -341,8 +341,8 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3
         with:
-          version: 12.25.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+          version: 12.31.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
@@ -354,12 +354,12 @@ jobs:
       - name: run projen
         run: pnpm run projen
       - name: Configure Datadog Test Optimization
-        uses: datadog/test-visibility-github-action@a54a0fcaa68eb12e11e47b5d379f3e9bd785e4a2
+        uses: datadog/test-visibility-github-action@9e3bec10b31b0aa0d161de3cad4ede89fd333961
         with:
           languages: js
           api_key: \${{secrets.DD_API_KEY}}
           site: datadoghq.eu
-          js-tracer-version: 6.26.0
+          js-tracer-version: 6.32.0
       - name: build
         run: pnpm exec projen build:ci
       - name: build-tests
@@ -590,8 +590,8 @@ jobs:
         id: setup_pnpm
         uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3
         with:
-          version: 12.25.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+          version: 12.31.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
@@ -602,12 +602,12 @@ jobs:
         env:
           NODE_AUTH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
       - name: Configure Datadog Test Optimization
-        uses: datadog/test-visibility-github-action@a54a0fcaa68eb12e11e47b5d379f3e9bd785e4a2
+        uses: datadog/test-visibility-github-action@9e3bec10b31b0aa0d161de3cad4ede89fd333961
         with:
           languages: js
           api_key: \${{secrets.DD_API_KEY}}
           site: datadoghq.eu
-          js-tracer-version: 6.26.0
+          js-tracer-version: 6.32.0
       - name: build
         run: pnpm exec projen build:ci
       - name: release
@@ -651,7 +651,7 @@ jobs:
       contents: write
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           package-manager-cache: false
@@ -684,7 +684,7 @@ jobs:
       packages: write
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           package-manager-cache: false
@@ -750,7 +750,7 @@ jobs:
           run-id: \${{ github.event.workflow_run.id }}
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: \${{ secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
@@ -808,8 +808,8 @@ jobs:
         id: setup_pnpm
         uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3
         with:
-          version: 12.25.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+          version: 12.31.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
@@ -855,7 +855,7 @@ jobs:
     steps:
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: \${{ secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
@@ -884,7 +884,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Create Pull Request
         id: create-pr
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77
         with:
           token: \${{ steps.generate_token.outputs.token }}
           commit-message: |-
@@ -1817,13 +1817,13 @@ if (current !== expected) {
       "packageManager": {
         "name": "pnpm",
         "onFail": "ignore",
-        "version": "12.25.1",
+        "version": "12.31.0",
       },
     },
     "license": "Apache-2.0",
     "main": "lib/index.js",
     "name": "test-project-package-name",
-    "packageManager": "pnpm@12.25.1",
+    "packageManager": "pnpm@12.31.0",
     "pnpm": {},
     "publishConfig": {
       "access": "public",
@@ -1859,7 +1859,7 @@ if (current !== expected) {
     "version": "0.0.0",
     "volta": {
       "node": "26.9.0",
-      "pnpm": "12.25.1",
+      "pnpm": "12.31.0",
     },
   },
   "pnpm-workspace.yaml": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "pnpm exec projen".

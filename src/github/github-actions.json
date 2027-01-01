@@ -13,7 +13,7 @@
   },
   "actions/setup-node": {
     "version": "v7",
-    "hash": "949feb2413d6458794dcd2491c4babbbce0c15c1"
+    "hash": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
   },
   "pnpm/setup": {
     "version": "v1",
@@ -21,7 +21,7 @@
   },
   "actions/create-github-app-token": {
     "version": "v3",
-    "hash": "f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"
+    "hash": "acaece7d8da19e4b5d04e168913c70a76932682e"
   },
   "actions/setup-java": {
     "version": "v5",
@@ -29,11 +29,11 @@
   },
   "aws-actions/configure-aws-credentials": {
     "version": "v6",
-    "hash": "e1253824e5c10ff9df46874f81ed3ec929e19cfd"
+    "hash": "56679e1868ea189f7c467cc2e6a5aa126e4a9ec4"
   },
   "dtolnay/rust-toolchain": {
     "version": "stable",
-    "hash": "39008827e6b4319a349e9a42dfc90579dd25f1ca"
+    "hash": "e3de266d830a87de7ef0d2a8fd0427848d6e58f1"
   },
   "actions/upload-artifact": {
     "version": "v7",
@@ -41,7 +41,7 @@
   },
   "actions/upload-pages-artifact": {
     "version": "v5",
-    "hash": "fc324d3547104276b827a68afc52ff2a11cc49c9"
+    "hash": "184611a949513b20f61dfa428290541c8711cfdf"
   },
   "actions/download-artifact": {
     "version": "v8",
@@ -57,7 +57,7 @@
   },
   "datadog/test-visibility-github-action": {
     "version": "v3",
-    "hash": "a54a0fcaa68eb12e11e47b5d379f3e9bd785e4a2"
+    "hash": "9e3bec10b31b0aa0d161de3cad4ede89fd333961"
   },
   "DataDog/datadog-sca-github-action": {
     "version": "v4",
@@ -73,7 +73,7 @@
   },
   "googleapis/release-please-action": {
     "version": "v5",
-    "hash": "0dfd8538845b8e92600d271a895a5372865d4062"
+    "hash": "d924ee204dc18e07d755af374de815a1fe5b2c90"
   },
   "golangci/golangci-lint-action": {
     "version": "v9",
@@ -93,7 +93,7 @@
   },
   "peter-evans/create-pull-request": {
     "version": "v8",
-    "hash": "3ffccacd46053766916f087ce41d627c0b8cf2d1"
+    "hash": "e5b5aa8e18f676760a46ca8f5678522165749f77"
   },
   "actions/create-release": {
     "version": "v1",

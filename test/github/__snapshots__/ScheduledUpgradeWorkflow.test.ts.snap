@@ -239,12 +239,12 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 12.25.1
+          version: 12.31.0
           runtime: node@26.9.0
           cache: true
           install: false
-      - id: auto_b1675138
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - id: auto_97a4f495
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
