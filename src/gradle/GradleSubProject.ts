@@ -9,6 +9,8 @@ export class GradleSubProject extends Construct {
   constructor(parent: GradleSubProject, id: string, options: GradleSubProjectOptions) {
     super(parent, id);
 
-    options.gradleReleaseActionOptions && new GradleReleaseAction(this, options.gradleReleaseActionOptions);
+    if (options.gradleReleaseActionOptions) {
+      new GradleReleaseAction(this, options.gradleReleaseActionOptions);
+    }
   }
 }
