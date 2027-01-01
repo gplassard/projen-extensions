@@ -30,24 +30,24 @@
     "projen": "projen"
   },
   "devDependencies": {
-    "@stylistic/eslint-plugin": "^6.0.1",
-    "@types/node": "^26.6.11",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
     "commit-and-tag-version": "^13",
     "constructs": "^10.8.1",
     "eslint": "^9.39.5",
-    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "projen": "^0.105.24",
-    "tsx": "^4.23.15",
+    "projen": "^0.105.49",
+    "tsx": "^4.23.18",
     "typescript": "^6",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "constructs": "^10.8.1",
-    "projen": "^0.105.18"
+    "projen": "^0.105.49"
   },
   "pnpm": {},
   "devEngines": {
