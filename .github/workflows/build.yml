@@ -26,8 +26,8 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@ff378ebe6b225b0680b81c1ad4498ae0d1d3a5e3
         with:
-          version: 12.25.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+          version: 11.29.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
@@ -39,12 +39,12 @@ jobs:
       - name: run projen
         run: pnpm run projen
       - name: Configure Datadog Test Optimization
-        uses: datadog/test-visibility-github-action@a54a0fcaa68eb12e11e47b5d379f3e9bd785e4a2
+        uses: datadog/test-visibility-github-action@9e3bec10b31b0aa0d161de3cad4ede89fd333961
         with:
           languages: js
           api_key: ${{secrets.DD_API_KEY}}
           site: datadoghq.eu
-          js-tracer-version: 6.26.0
+          js-tracer-version: 6.32.0
       - name: build
         run: pnpm exec projen build:ci
       - name: build-tests

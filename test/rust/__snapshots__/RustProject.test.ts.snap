@@ -40,7 +40,7 @@ exports[`RustProject with default settings > synthesizes 1`] = `
     },
     "features": {
       "ghcr.io/devcontainers/features/node:1": {
-        "pnpmVersion": "12.25.1",
+        "pnpmVersion": "11.29.2",
         "version": "26.9.0",
       },
       "ghcr.io/devcontainers/features/rust:1": {},
@@ -196,12 +196,12 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 12.25.1
+          version: 11.29.2
           runtime: node@26.9.0
           cache: true
           install: false
-      - id: auto_b1675138
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - id: auto_97a4f495
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
@@ -246,7 +246,7 @@ jobs:
     steps:
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: \${{ secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
@@ -349,7 +349,7 @@ jobs:
     steps:
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: \${{ secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
@@ -357,7 +357,7 @@ jobs:
           permission-contents: write
       - name: Release Please
         id: release_please
-        uses: googleapis/release-please-action@0dfd8538845b8e92600d271a895a5372865d4062
+        uses: googleapis/release-please-action@d924ee204dc18e07d755af374de815a1fe5b2c90
         with:
           token: \${{ steps.generate_token.outputs.token }}
 ",
@@ -403,7 +403,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Install toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
         with:
           targets: \${{ matrix.target }}
       - name: Build
@@ -578,12 +578,12 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 12.25.1
+          version: 11.29.2
           runtime: node@26.9.0
           cache: true
           install: false
-      - id: auto_b1675138
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - id: auto_97a4f495
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
@@ -632,7 +632,7 @@ jobs:
     steps:
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: \${{ secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
@@ -655,7 +655,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Create Pull Request
         id: create-pr
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77
         with:
           token: \${{ steps.generate_token.outputs.token }}
           commit-message: |-
@@ -896,7 +896,7 @@ exports[`RustProject with msvc enabled > synthesizes 1`] = `
     },
     "features": {
       "ghcr.io/devcontainers/features/node:1": {
-        "pnpmVersion": "12.25.1",
+        "pnpmVersion": "11.29.2",
         "version": "26.9.0",
       },
       "ghcr.io/devcontainers/features/rust:1": {},
@@ -1052,12 +1052,12 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 12.25.1
+          version: 11.29.2
           runtime: node@26.9.0
           cache: true
           install: false
-      - id: auto_b1675138
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - id: auto_97a4f495
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
@@ -1102,7 +1102,7 @@ jobs:
     steps:
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: \${{ secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
@@ -1205,7 +1205,7 @@ jobs:
     steps:
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: \${{ secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
@@ -1213,7 +1213,7 @@ jobs:
           permission-contents: write
       - name: Release Please
         id: release_please
-        uses: googleapis/release-please-action@0dfd8538845b8e92600d271a895a5372865d4062
+        uses: googleapis/release-please-action@d924ee204dc18e07d755af374de815a1fe5b2c90
         with:
           token: \${{ steps.generate_token.outputs.token }}
 ",
@@ -1259,7 +1259,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Install toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
         with:
           targets: \${{ matrix.target }}
       - name: Set up MSVC dev cmd
@@ -1437,12 +1437,12 @@ jobs:
         id: setup_pnpm
         uses: pnpm/setup@f7d0e5f4b1b3089d2799ef9722859e7ba314c4c8
         with:
-          version: 12.25.1
+          version: 11.29.2
           runtime: node@26.9.0
           cache: true
           install: false
-      - id: auto_b1675138
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - id: auto_97a4f495
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.9.0
           registry-url: https://npm.pkg.github.com
@@ -1491,7 +1491,7 @@ jobs:
     steps:
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           app-id: \${{ secrets.PROJEN_APP_ID }}
           private-key: \${{ secrets.PROJEN_APP_PRIVATE_KEY }}
@@ -1514,7 +1514,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Create Pull Request
         id: create-pr
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77
         with:
           token: \${{ steps.generate_token.outputs.token }}
           commit-message: |-
