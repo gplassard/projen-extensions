@@ -312,7 +312,6 @@ export default defineConfig({
       JsonPatch.add('/jobs/upgrade/steps/5', WorkflowActionsX.pnpmUpdate({ noSave: true })),
       JsonPatch.add('/jobs/pr/permissions/pull-requests', 'write'),
       JsonPatch.add('/jobs/pr/permissions/contents', 'write'),
-      JsonPatch.add('/jobs/pr/steps/0/with/token', '${{ secrets.GITHUB_TOKEN }}'),
     );
 
     // force bump ncu to 23 to fix bug with pnpm and cooldown
