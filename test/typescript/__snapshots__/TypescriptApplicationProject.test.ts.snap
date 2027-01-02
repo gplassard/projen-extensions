@@ -674,7 +674,7 @@ use-node-version=26.9.0
       {
         "name": "typescript",
         "type": "build",
-        "version": "^6",
+        "version": "^7",
       },
       {
         "name": "vitest",
@@ -1226,7 +1226,7 @@ use-node-version=26.9.0
       "oxlint": "*",
       "projen": "*",
       "tsx": "*",
-      "typescript": "^6",
+      "typescript": "^7",
       "vitest": "*",
     },
     "devEngines": {
@@ -2229,7 +2229,7 @@ use-node-version=26.9.0
       {
         "name": "typescript",
         "type": "build",
-        "version": "^6",
+        "version": "^7",
       },
       {
         "name": "vitest",
@@ -2871,7 +2871,7 @@ use-node-version=26.9.0
       "oxlint": "*",
       "projen": "*",
       "tsx": "*",
-      "typescript": "^6",
+      "typescript": "^7",
       "vitest": "*",
     },
     "devEngines": {
@@ -4176,7 +4176,7 @@ use-node-version=26.9.0
       {
         "name": "typescript",
         "type": "build",
-        "version": "^6",
+        "version": "^7",
       },
       {
         "name": "vitest",
@@ -4731,7 +4731,7 @@ use-node-version=26.9.0
       "oxlint": "*",
       "projen": "*",
       "tsx": "*",
-      "typescript": "^6",
+      "typescript": "^7",
       "vitest": "*",
     },
     "devEngines": {
@@ -5675,7 +5675,7 @@ use-node-version=26.9.0
       {
         "name": "typescript",
         "type": "build",
-        "version": "^6",
+        "version": "^7",
       },
       {
         "name": "vitest",
@@ -6311,7 +6311,7 @@ The five canonical triage roles and the strings they map to in our issue tracker
       "oxlint": "*",
       "projen": "*",
       "tsx": "*",
-      "typescript": "^6",
+      "typescript": "^7",
       "vitest": "*",
     },
     "devEngines": {
@@ -7181,7 +7181,7 @@ use-node-version=26.9.0
       {
         "name": "typescript",
         "type": "build",
-        "version": "^6",
+        "version": "^7",
       },
       {
         "name": "vitest",
@@ -7734,7 +7734,7 @@ use-node-version=26.9.0
       "oxlint": "*",
       "projen": "*",
       "tsx": "*",
-      "typescript": "^6",
+      "typescript": "^7",
       "vitest": "*",
     },
     "devEngines": {

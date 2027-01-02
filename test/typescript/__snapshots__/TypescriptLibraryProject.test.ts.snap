@@ -860,7 +860,7 @@ use-node-version=26.9.0
       {
         "name": "typescript",
         "type": "build",
-        "version": "^6",
+        "version": "^7",
       },
       {
         "name": "vitest",
@@ -1568,7 +1568,7 @@ if (current !== expected) {
       "oxlint": "*",
       "projen": "*",
       "tsx": "*",
-      "typescript": "^6",
+      "typescript": "^7",
       "vitest": "*",
     },
     "devEngines": {
